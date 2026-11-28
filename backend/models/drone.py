@@ -17,7 +17,6 @@ class Drone(Base):
     model: Mapped[str] = mapped_column(String, nullable=False)
     serial_number: Mapped[str] = mapped_column(String, nullable=False, unique=True, index=True)
     status: Mapped[str] = mapped_column(String, default="AVAILABLE")
-    battery_level: Mapped[int] = mapped_column(Integer, default=100 ,nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=func.now())
 
     # Hardware Check-out / Check-in tracking

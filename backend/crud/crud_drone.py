@@ -26,3 +26,9 @@ def release_drone(db: Session, db_drone: Drone, operator_id: int):
     db.commit()
     db.refresh(db_drone)
     return db_drone
+
+def update_drone_status(db: Session, db_drone: Drone, new_status: str):
+    db_drone.status = new_status
+    db.commit()
+    db.refresh(db_drone)
+    return db_drone

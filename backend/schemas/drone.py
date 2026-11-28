@@ -13,7 +13,6 @@ class DroneResponse(BaseModel):
     model: str
     serial_number: str
     status: str
-    battery_level: int
     created_at: datetime
     current_operator_id: Optional[int] = None
     current_operator: Optional[UserResponse] = None

@@ -26,11 +26,6 @@ def pickup_drone(db: Session, drone_id: int, current_user: User):
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Drone is not available for pickup!"
         )
-    if drone.battery_level < 30:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Drone battery is too low ({drone.battery_level}%). Minimum 30% required for pickup!"
-        )
     return crud_drone.pickup_drone(db, drone, operator_id=current_user.id)
 
 def release_drone(db: Session, drone_id: int, current_user: User):
@@ -59,3 +54,13 @@ def release_drone(db: Session, drone_id: int, current_user: User):
         )
 
     return crud_drone.release_drone(db, drone, operator_id=current_user.id)
+
+def toggle_maintenance(db: Session, drone_id: int):
+    drone = get_drone_details(db, drone_id=drone_id)
+    if drone.status == "IN_MISSION":
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Cannot move a checked-out drone to maintenance. Release it to depot first!"
+        )
+    new_status = "MAINTENANCE" if drone.status == "AVAILABLE" else "AVAILABLE"
+    return crud_drone.update_drone_status(db, drone, new_status=new_status)

@@ -4,7 +4,7 @@ from typing import Annotated, List
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
-from api.dependencies import get_current_user
+from api.dependencies import get_current_user, is_admin
 from core.database import get_db
 from models.user import User
 from services import drone_service
@@ -44,3 +44,11 @@ def release_drone(
     current_user: Annotated[User, Depends(get_current_user)]
 ):
     return drone_service.release_drone(db=db, drone_id=drone_id, current_user=current_user)
+
+@router.patch("/{drone_id}/maintenance", response_model=DroneResponse)
+def toggle_drone_maintenance(
+    drone_id: int,
+    db: Annotated[Session, Depends(get_db)],
+    current_user: Annotated[User, Depends(is_admin)]
+):
+    return drone_service.toggle_maintenance(db=db, drone_id=drone_id)

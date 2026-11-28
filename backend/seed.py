@@ -23,10 +23,10 @@ def seed_data():
     ]
 
     test_drones = [
-        {"name": "Flyby F-11 Alpha", "model": "Flyby F-11 Tactical", "serial_number": "FB-AL-001", "status": "AVAILABLE", "battery_level": 100},
-        {"name": "Flyby F-11 Bravo", "model": "Flyby F-11 Tactical", "serial_number": "FB-BR-002", "status": "AVAILABLE", "battery_level": 92},
-        {"name": "Flyby Recon X1", "model": "Flyby Recon Survey", "serial_number": "FB-RECO-003", "status": "AVAILABLE", "battery_level": 85},
-        {"name": "Flyby Heavy Lifter", "model": "Flyby Cargo H1", "serial_number": "FB-HEA-004", "status": "MAINTENANCE", "battery_level": 24}
+        {"name": "Flyby F-11 Alpha", "model": "Flyby F-11 Tactical", "serial_number": "FB-AL-001", "status": "AVAILABLE"},
+        {"name": "Flyby F-11 Bravo", "model": "Flyby F-11 Tactical", "serial_number": "FB-BR-002", "status": "AVAILABLE"},
+        {"name": "Flyby Recon X1", "model": "Flyby Recon Survey", "serial_number": "FB-RECO-003", "status": "AVAILABLE"},
+        {"name": "Flyby Heavy Lifter", "model": "Flyby Cargo H1", "serial_number": "FB-HEA-004", "status": "MAINTENANCE"}
     ]
 
     try:
@@ -50,8 +50,7 @@ def seed_data():
                         name=d["name"],
                         model=d["model"],
                         serial_number=d["serial_number"],
-                        status=d["status"],
-                        battery_level=d["battery_level"]
+                        status=d["status"]
                     )
                     db.add(new_drone)
                     print(f"Created drone {d['name']}: {d['model']}")

@@ -74,11 +74,6 @@ def validate_and_assign_drone(db: Session, mission, target_drone_id: int | None,
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="You must pick up this drone from Fleet Management first!"
         )
-    if drone.battery_level < 30:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Drone battery is too low ({drone.battery_level}%). Minimum 30% required for mission!"
-    )
 
     if mission.drone and mission.drone_id != target_drone_id:
         now_iso = datetime.now(timezone.utc).isoformat()

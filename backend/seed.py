@@ -25,8 +25,19 @@ def seed_data():
     test_drones = [
         {"name": "Flyby F-11 Alpha", "model": "Flyby F-11 Tactical", "serial_number": "FB-AL-001", "status": "AVAILABLE"},
         {"name": "Flyby F-11 Bravo", "model": "Flyby F-11 Tactical", "serial_number": "FB-BR-002", "status": "AVAILABLE"},
-        {"name": "Flyby Recon X1", "model": "Flyby Recon Survey", "serial_number": "FB-RECO-003", "status": "AVAILABLE"},
-        {"name": "Flyby Heavy Lifter", "model": "Flyby Cargo H1", "serial_number": "FB-HEA-004", "status": "MAINTENANCE"}
+        {"name": "Flyby F-11 Charlie", "model": "Flyby F-11 Tactical", "serial_number": "FB-CH-003", "status": "AVAILABLE"},
+        {"name": "Flyby F-11 Delta", "model": "Flyby F-11 Tactical", "serial_number": "FB-DL-004", "status": "MAINTENANCE"},
+        {"name": "Flyby Recon X1", "model": "Flyby Recon Survey", "serial_number": "FB-RC-005", "status": "AVAILABLE"},
+        {"name": "Flyby Recon X2", "model": "Flyby Recon Survey", "serial_number": "FB-RC-006", "status": "AVAILABLE"},
+        {"name": "Flyby Recon X3", "model": "Flyby Recon Survey", "serial_number": "FB-RC-007", "status": "AVAILABLE"},
+        {"name": "Flyby Heavy Lifter H1", "model": "Flyby Cargo H1", "serial_number": "FB-HL-008", "status": "MAINTENANCE"},
+        {"name": "Flyby Heavy Lifter H2", "model": "Flyby Cargo H1", "serial_number": "FB-HL-009", "status": "AVAILABLE"},
+        {"name": "Flyby Heavy Lifter H3", "model": "Flyby Cargo H1", "serial_number": "FB-HL-010", "status": "AVAILABLE"},
+        {"name": "Flyby Interceptor S1", "model": "Flyby Interceptor S2", "serial_number": "FB-IN-011", "status": "AVAILABLE"},
+        {"name": "Flyby Interceptor S2", "model": "Flyby Interceptor S2", "serial_number": "FB-IN-012", "status": "AVAILABLE"},
+        {"name": "Flyby Thermal Eye T1", "model": "Flyby Thermal Eye T4", "serial_number": "FB-TH-013", "status": "AVAILABLE"},
+        {"name": "Flyby Thermal Eye T2", "model": "Flyby Thermal Eye T4", "serial_number": "FB-TH-014", "status": "MAINTENANCE"},
+        {"name": "Flyby Thermal Eye T3", "model": "Flyby Thermal Eye T4", "serial_number": "FB-TH-015", "status": "AVAILABLE"},
     ]
 
     try:

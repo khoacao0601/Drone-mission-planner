@@ -50,7 +50,6 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
       setDroneId(null);
       setPilotId(null);
       setShowNoDroneConfirm(false);
-      setPilotId(null);
     } catch (error) {
       console.error(error);
       alert(
@@ -212,6 +211,7 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
       )}
 
       {/* 5. Drone & Pilot Selectors (2 Columns) */}
+      {/* 5. Drone & Pilot Selectors (2 Columns) */}
       <div className="grid grid-cols-2 gap-2 pt-0.5">
         <select
           value={droneId || ""}
@@ -220,10 +220,12 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
           }
           className="w-full bg-[#0b0d12]/60 px-2.5 py-1.5 rounded-lg border border-white/15 focus:border-[#2563eb] text-xs text-[#d1d5db] outline-none transition cursor-pointer"
         >
-          <option value="">Any Drone</option>
+          <option className="bg-[#111622] text-white" value="">
+            Any Drone
+          </option>
           {drones.map((d) => (
-            <option key={d.id} value={d.id}>
-              {d.name} ({d.battery_level}%)
+            <option key={d.id} value={d.id} className="bg-[#111622] text-white">
+              {d.name} ({d.serial_number})
             </option>
           ))}
         </select>
@@ -235,9 +237,15 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
           }
           className="w-full bg-[#0b0d12]/60 px-2.5 py-1.5 rounded-lg border border-white/15 focus:border-[#2563eb] text-xs text-[#d1d5db] outline-none transition cursor-pointer"
         >
-          <option value="">Unassigned</option>
-          <option value="2">pilot1@flyby.com</option>
-          <option value="3">pilot2@flyby.com</option>
+          <option className="bg-[#111622] text-white" value="">
+            Unassigned
+          </option>
+          <option className="bg-[#111622] text-white" value="2">
+            pilot1@flyby.com
+          </option>
+          <option className="bg-[#111622] text-white" value="3">
+            pilot2@flyby.com
+          </option>
         </select>
       </div>
 

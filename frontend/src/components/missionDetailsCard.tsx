@@ -1,10 +1,14 @@
 // Copyright (c) 2026 Khoa Cao. All rights reserved.
 
 import React, { useState, useEffect } from "react";
-import type { MissionDetailsCardProps, MissionStatus } from "../types/missions";
+import type { MissionDetailsCardProps } from "../types/missions";
 import { useAuthStore } from "../store/useAuthStore";
 import { StatusBadge } from "./statusBadge";
-import { formatDateTime, formatAltitudeMode } from "../utils/formatters";
+import {
+  formatDateTime,
+  formatAltitudeMode,
+  formatAuditLog,
+} from "../utils/formatters";
 
 export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
   mission,
@@ -16,17 +20,27 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
   const user = useAuthStore((s) => s.user);
   const takeoffPoint = mission.waypoints[0];
 
-  // Drones currently picked up from the depot by this operator
+  // Drones currently picked up from the depot by the logged-in Pilot
   const myPickedUpDrones = drones.filter(
-    (d) =>
-      d.status === "IN_MISSION" &&
-      (isAdmin || d.current_operator_id === user?.id),
+    (d) => d.status === "IN_MISSION" && d.current_operator_id === user?.id,
   );
 
-  // Check if the mission's assigned drone is already in the operator's picked-up list
+  // Check if the mission's assigned drone is already in the Pilot's picked-up list
   const isAssignedDronePickedUp = mission.drone_id
     ? myPickedUpDrones.some((d) => d.id === mission.drone_id)
     : false;
+
+  // For Admin view: Check if the assigned Pilot has checked out the mission's drone
+  const isPickedUpByAssignedPilot = Boolean(
+    mission.drone_id &&
+      mission.assigned_to_id &&
+      drones.some(
+        (d) =>
+          d.id === mission.drone_id &&
+          d.status === "IN_MISSION" &&
+          d.current_operator_id === mission.assigned_to_id,
+      ),
+  );
 
   const [selectedDroneId, setSelectedDroneId] = useState<string>("");
 
@@ -84,7 +98,7 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
           {isAlternativeLog
             ? mission.description.split(" | ").map((line) => (
                 <div key={line} className="font-medium">
-                  • {line}
+                  • {formatAuditLog(line)}
                 </div>
               ))
             : mission.description}
@@ -95,14 +109,18 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
       <div className="border-y border-white/15 divide-y divide-white/15">
         <div className="grid grid-cols-2">
           <div className="py-2.5 pr-3">
-            <span className="text-[11px] font-medium text-slate-200 block">Altitude</span>
+            <span className="text-[11px] font-medium text-slate-200 block">
+              Altitude
+            </span>
             <span className="font-mono tabular-nums font-semibold text-amber-400 text-xs mt-0.5 block">
               {mission.flight_altitude}m{" "}
               {formatAltitudeMode(mission.altitude_mode)}
             </span>
           </div>
           <div className="py-2.5 pl-3 border-l border-white/15">
-            <span className="text-[11px] font-medium text-slate-200 block">Speed</span>
+            <span className="text-[11px] font-medium text-slate-200 block">
+              Speed
+            </span>
             <span className="font-mono tabular-nums font-semibold text-[#38bdf8] text-xs mt-0.5 block whitespace-nowrap">
               {mission.horizontal_speed} m/s (
               {Math.round(mission.horizontal_speed * 3.6)} km/h)
@@ -112,13 +130,17 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
 
         <div className="grid grid-cols-2">
           <div className="py-2.5 pr-3 min-w-0">
-            <span className="text-[11px] font-medium text-slate-200 block">Pilot</span>
+            <span className="text-[11px] font-medium text-slate-200 block">
+              Pilot
+            </span>
             <span className="font-medium text-white text-xs mt-0.5 block truncate">
               {mission.assigned_to ? mission.assigned_to.email : "Unassigned"}
             </span>
           </div>
           <div className="py-2.5 pl-3 border-l border-white/15">
-            <span className="text-[11px] font-medium text-slate-200 block">Takeoff</span>
+            <span className="text-[11px] font-medium text-slate-200 block">
+              Takeoff
+            </span>
             <span className="font-mono tabular-nums text-white text-xs mt-0.5 block whitespace-nowrap">
               {takeoffPoint
                 ? `${takeoffPoint.lat.toFixed(4)}, ${takeoffPoint.lng.toFixed(4)}`
@@ -140,13 +162,21 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
         </div>
         {mission.drone && (
           <span className="font-mono tabular-nums text-[11px] font-semibold text-emerald-400 bg-emerald-500/15 px-2.5 py-1 rounded-full border border-emerald-500/30 whitespace-nowrap shrink-0">
-            {mission.drone.battery_level}% • {mission.drone.serial_number}
+            {mission.drone.serial_number}
           </span>
         )}
       </div>
 
-      {/* 4. Compact Drone Readiness / Selection Callout */}
-      {mission.status === "ASSIGNED" && (
+      {/* 4. Role-Specific Drone Readiness Section (Admin Status vs. Pilot Selection) */}
+      {isAdmin && mission.status === "ASSIGNED" && (
+        <div className="text-[11px] px-3 py-2 rounded-xl border border-white/10 bg-white/5 text-slate-200">
+          {isPickedUpByAssignedPilot
+            ? "✓ Assigned Pilot has picked up this drone and is ready for takeoff."
+            : "⏳ Waiting for assigned Pilot to pick up drone in Fleet Dispatch."}
+        </div>
+      )}
+
+      {!isAdmin && mission.status === "ASSIGNED" && (
         <div className="space-y-2">
           {myPickedUpDrones.length === 0 ? (
             <div className="flex items-start gap-2 text-[11px] text-amber-200/90 bg-amber-500/10 border border-amber-500/25 px-3 py-2 rounded-xl leading-relaxed">
@@ -159,19 +189,23 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
             </div>
           ) : (
             <div className="space-y-1.5">
-              <label className="text-[11px] text-[#9ca3af] block">
+              <label
+                htmlFor="deploy-drone-select"
+                className="text-[11px] text-[#9ca3af] block"
+              >
                 {mission.drone && !isAssignedDronePickedUp
                   ? "Alternative Picked-Up Drone (Notify Admin)"
                   : "Deploy With Picked-Up Drone"}
               </label>
               <select
+                id="deploy-drone-select"
                 value={selectedDroneId}
                 onChange={(e) => setSelectedDroneId(e.target.value)}
                 className="w-full bg-[#0b0d12]/60 px-2.5 py-1.5 rounded-lg border border-white/15 focus:border-[#2563eb] text-[#e5e7eb] text-xs outline-none cursor-pointer"
               >
                 {myPickedUpDrones.map((d) => (
                   <option key={d.id} value={d.id}>
-                    {d.name} ({d.serial_number}) • {d.battery_level}%
+                    {d.name} ({d.serial_number})
                   </option>
                 ))}
               </select>
@@ -191,30 +225,15 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
             <span>+ New Route</span>
           </button>
 
-          <select
-            className="bg-[#0b0d12]/60 hover:bg-[#0b0d12]/80 text-[#e5e7eb] border border-white/15 focus:border-[#2563eb] rounded-lg px-2.5 py-1.5 text-xs font-semibold cursor-pointer transition outline-none"
-            value={mission.status}
-            onChange={(e) =>
-              onStatusChange(
-                mission.id,
-                e.target.value as MissionStatus,
-                selectedDroneId ? Number(selectedDroneId) : undefined,
-              )
-            }
-          >
-            <option className="bg-[#111622] text-white" value="ASSIGNED">
-              ASSIGNED
-            </option>
-            <option className="bg-[#111622] text-white" value="IN_PROGRESS">
-              IN PROGRESS
-            </option>
-            <option className="bg-[#111622] text-white" value="COMPLETED">
-              COMPLETED
-            </option>
-            <option className="bg-[#111622] text-white" value="CANCELLED">
-              CANCELLED
-            </option>
-          </select>
+          {mission.status === "ASSIGNED" && (
+            <button
+              type="button"
+              onClick={() => onStatusChange(mission.id, "CANCELLED")}
+              className="bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 rounded-lg px-2.5 py-1.5 text-xs font-semibold cursor-pointer transition"
+            >
+              Cancel Mission
+            </button>
+          )}
         </div>
       )}
 

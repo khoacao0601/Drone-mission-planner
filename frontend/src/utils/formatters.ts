@@ -57,3 +57,11 @@ export const formatAltitudeMode = (mode: string): string => {
         return mode;
     }
 }
+
+export const formatAuditLog = (text: string): string => {
+    return text.replace(/\(Not available at ([^)]+)\)/g, (_match, rawTime: string) => {
+        const cleaned = rawTime.replace(" UTC", "Z").replace(" ", "T");
+        const formatted = formatDateTime(cleaned);
+        return formatted !== "N/A" ? `(Not available at ${formatted})` : `(Not available at ${rawTime})`;
+    });
+}

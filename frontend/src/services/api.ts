@@ -137,5 +137,13 @@ export const droneAPI = {
         }
         const response = await api.post<Drone>(`/drones/${encodeURIComponent(safeId)}/release`);
         return response.data;
+    },
+        toggleMaintenance: async (id: number): Promise<Drone> => {
+        const safeId = Number(id);
+        if (!Number.isInteger(safeId) || safeId <= 0) {
+            throw new Error('Invalid drone ID');
+        }
+        const response = await api.patch<Drone>(`/drones/${encodeURIComponent(safeId)}/maintenance`);
+        return response.data;
     }
 };

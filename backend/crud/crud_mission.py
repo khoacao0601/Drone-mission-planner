@@ -7,12 +7,12 @@ from schemas.mission import MissionCreate
 # Function to get Mission
 def get_mission(db: Session, user_role: str, user_id: int):
     if user_role == "ADMIN":
-        return db.query(Mission).all()
+        return db.query(Mission).order_by(Mission.id.asc()).all()
 
-    return db.query(Mission).filter(Mission.assigned_to_id == user_id).all()
+    return db.query(Mission).filter(Mission.assigned_to_id == user_id).order_by(Mission.id.asc()).all()
 
 def get_mission_by_pilot(db: Session, pilot_id: int):
-    return db.query(Mission).filter(Mission.assigned_to_id == pilot_id).all()
+    return db.query(Mission).filter(Mission.assigned_to_id == pilot_id).order_by(Mission.id.asc()).all()
 
 
 def get_mission_by_id(db: Session, mission_id: int):

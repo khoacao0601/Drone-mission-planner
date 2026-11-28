@@ -11,7 +11,16 @@ import { FleetPage } from "./components/fleetPage";
 
 function App() {
   const { user, isInitializing, login, setInitializing } = useAuthStore();
-  const [activePage, setActivePage] = useState<"PLANNER" | "FLEET">("PLANNER");
+  const [activePage, setActivePage] = useState<"PLANNER" | "FLEET">(() => {
+    return sessionStorage.getItem("flyby_active_page") === "FLEET"
+      ? "FLEET"
+      : "PLANNER";
+  });
+
+  const handleNavigate = (page: "PLANNER" | "FLEET") => {
+    sessionStorage.setItem("flyby_active_page", page);
+    setActivePage(page);
+  };
 
   // Restore session from HttpOnly cookie on first load or F5
   useEffect(() => {
@@ -51,7 +60,7 @@ function App() {
   // 3. Authenticated: Render 3D Flight Planner or Fleet Management Page
   return (
     <div className="flex flex-col w-screen h-screen overflow-hidden bg-slate-950">
-      <Header activePage={activePage} onNavigate={setActivePage} />
+      <Header activePage={activePage} onNavigate={handleNavigate} />
       <main className="relative flex-1 w-full h-full overflow-hidden">
         {/* Keep MapViewer mounted at all times so WebGL/Mapbox never reloads! */}
         <MapViewer />

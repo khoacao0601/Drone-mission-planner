@@ -78,7 +78,6 @@ export interface Drone {
     model: string;
     serial_number: string;
     status: DroneStatus;
-    battery_level: number;
     created_at: string;
     current_operator_id?: number | null;
     current_operator?: User | null;

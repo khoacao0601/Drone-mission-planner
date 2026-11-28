@@ -26,6 +26,11 @@ def pickup_drone(db: Session, drone_id: int, current_user: User):
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Drone is not available for pickup!"
         )
+    if drone.battery_level < 30:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Drone battery is too low ({drone.battery_level}%). Minimum 30% required for pickup!"
+        )
     return crud_drone.pickup_drone(db, drone, operator_id=current_user.id)
 
 def release_drone(db: Session, drone_id: int, current_user: User):

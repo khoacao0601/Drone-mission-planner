@@ -7,12 +7,12 @@ from schemas.mission import MissionCreate
 # Function to get Mission
 def get_mission(db: Session, user_role: str, user_id: int):
     if user_role == "ADMIN":
-        return db.query(Mission).all()
+        return db.query(Mission).order_by(Mission.id.asc()).all()
 
-    return db.query(Mission).filter(Mission.assigned_to_id == user_id).all()
+    return db.query(Mission).filter(Mission.assigned_to_id == user_id).order_by(Mission.id.asc()).all()
 
 def get_mission_by_pilot(db: Session, pilot_id: int):
-    return db.query(Mission).filter(Mission.assigned_to_id == pilot_id).all()
+    return db.query(Mission).filter(Mission.assigned_to_id == pilot_id).order_by(Mission.id.asc()).all()
 
 
 def get_mission_by_id(db: Session, mission_id: int):
@@ -30,7 +30,7 @@ def create_mission(db: Session, mission: MissionCreate, created_by_id: int):
         assigned_to_id=mission.assigned_to_id,
         created_by_id=created_by_id,
         mission_type=mission.mission_type.value,
-        drone_id=mission.drone_id
+        drone_id=mission.drone_id,
     )
     db.add(db_mission)
     db.commit()
@@ -43,8 +43,10 @@ def delete_mission( db: Session, db_mission: Mission):
     db.commit()
 
 # Update Status Mission
-def update_mission_status( db: Session, db_mission: Mission, new_status: str ):
+def update_mission_status( db: Session, db_mission: Mission, new_status: str, drone_id: int | None = None ):
     db_mission.status = new_status
+    if drone_id is not None:
+        db_mission.drone_id = drone_id
     db.commit()
     db.refresh(db_mission)
     return db_mission

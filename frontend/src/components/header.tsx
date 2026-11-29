@@ -54,7 +54,7 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate }) => {
         <button
           type="button"
           onClick={() => onNavigate("PLANNER")}
-          className={`px-4 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${
+          className={`px-4 py-1.5 rounded-lg text-[15px] font-medium transition cursor-pointer ${
             activePage === "PLANNER"
               ? "bg-[#252b38] text-white"
               : "text-[#6b7280] hover:text-white"
@@ -65,7 +65,7 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate }) => {
         <button
           type="button"
           onClick={() => onNavigate("FLEET")}
-          className={`px-4 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${
+          className={`px-4 py-1.5 rounded-lg text-[15px] font-medium transition cursor-pointer ${
             activePage === "FLEET"
               ? "bg-[#252b38] text-white"
               : "text-[#6b7280] hover:text-white"
@@ -83,9 +83,9 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate }) => {
               className="w-1.5 h-1.5 rounded-full bg-emerald-400"
               title="System Online"
             />
-            <span className="font-medium text-[#d1d5db]">{user.email}</span>
+            <span className="text-[15px] font-medium text-[#d1d5db]">{user.email}</span>
             <span
-              className={`px-1.5 py-0.5 rounded text-[10px] font-semibold border ${
+              className={`px-1.5 py-0.5 rounded text-[15px] font-semibold border ${
                 user.role === "ADMIN"
                   ? "bg-[#252b38] text-[#d1d5db] border-[#343b4a]"
                   : "bg-emerald-950/80 text-emerald-300 border-emerald-500/40"
@@ -101,7 +101,7 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate }) => {
           className="bg-[#161a22] hover:bg-red-500/15 text-[#d1d5db] hover:text-red-300 text-xs px-3 py-1.5 rounded-lg border border-[#252a36] hover:border-red-500/40 transition cursor-pointer flex items-center gap-1.5 active:scale-95"
           title="Sign out of current tactical session"
         >
-          <span className="font-medium">Sign Out</span>
+          <span className="text-[15px] font-medium">Sign Out</span>
         </button>
       </div>
     </header>

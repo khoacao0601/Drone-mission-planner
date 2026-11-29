@@ -105,7 +105,7 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
       <div className="space-y-1">
         <label
           htmlFor="mission-name-input"
-          className="text-[11px] font-medium text-slate-200"
+          className="text-[15px] font-medium text-slate-200"
         >
           Mission Name
         </label>
@@ -120,14 +120,14 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
 
       {/* 2. Flight Mode Segmented Toggle */}
       <div className="space-y-1">
-        <span className="text-[11px] font-medium text-slate-200">
+        <span className="text-[15px] font-medium text-slate-200">
           Flight Mode
         </span>
         <div className="grid grid-cols-2 gap-1 bg-[#0b0d12]/60 p-1 rounded-lg border border-white/15">
           <button
             type="button"
             onClick={() => setMissionType("LINEAR")}
-            className={`py-1.5 px-2 rounded-md text-xs font-medium transition cursor-pointer ${
+            className={`text-[15px] py-1.5 px-2 rounded-md text-xs font-medium transition cursor-pointer ${
               missionType === "LINEAR"
                 ? "bg-white/15 text-white"
                 : "text-slate-300 hover:text-white"
@@ -138,7 +138,7 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
           <button
             type="button"
             onClick={() => setMissionType("AREA")}
-            className={`py-1.5 px-2 rounded-md text-xs font-medium transition cursor-pointer ${
+            className={`text-[15px] py-1.5 px-2 rounded-md text-xs font-medium transition cursor-pointer ${
               missionType === "AREA"
                 ? "bg-white/15 text-white"
                 : "text-slate-300 hover:text-white"
@@ -152,7 +152,7 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
       {/* 3. Altitude (Minimal Slider) */}
       <div className="space-y-1.5 pt-0.5">
         <div className="flex justify-between items-center text-xs">
-          <span className="font-medium text-slate-200">Altitude</span>
+          <span className="text-[15px] font-medium text-slate-200">Altitude</span>
           <span className="font-mono tabular-nums font-semibold text-amber-400">
             {altitude}m
           </span>
@@ -171,7 +171,7 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
       {/* 4. Speed (Minimal Slider) */}
       <div className="space-y-1.5">
         <div className="flex justify-between items-center text-xs">
-          <span className="font-medium text-slate-200">Speed</span>
+          <span className="text-[15px] font-medium text-slate-200">Speed</span>
           <span className="font-mono tabular-nums font-medium text-white">
             {speed} m/s{" "}
             <span className="text-slate-300 font-normal">
@@ -193,7 +193,7 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
       {missionType === "AREA" && (
         <div className="space-y-1.5">
           <div className="flex justify-between items-center text-xs">
-            <span className="font-medium text-slate-200">Grid Spacing</span>
+            <span className="text-[15px] font-medium text-slate-200">Grid Spacing</span>
             <span className="font-mono tabular-nums font-medium text-emerald-400">
               {gridSpacing} m
             </span>
@@ -210,7 +210,6 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
         </div>
       )}
 
-      {/* 5. Drone & Pilot Selectors (2 Columns) */}
       {/* 5. Drone & Pilot Selectors (2 Columns) */}
       <div className="grid grid-cols-2 gap-2 pt-0.5">
         <select
@@ -253,7 +252,7 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
       <button
         type="submit"
         disabled={isSaving}
-        className="w-full bg-[#2563eb] hover:bg-[#1d4ed8] active:scale-[0.99] text-white py-2 rounded-lg text-xs font-semibold transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+        className="text-[15px] w-full bg-[#2563eb] hover:bg-[#1d4ed8] active:scale-[0.99] text-white py-2 rounded-lg text-xs font-semibold transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {isSaving ? "Deploying..." : "Deploy Mission"}
       </button>

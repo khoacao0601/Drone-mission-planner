@@ -70,16 +70,16 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
             ←
           </button>
           <div className="min-w-0">
-            <h3 className="font-semibold text-sm text-white leading-tight truncate">
+            <h3 className="text-[18px] font-semibold text-sm text-white leading-tight truncate">
               {mission.name}
             </h3>
-            <div className="text-[11px] text-slate-200 mt-0.5">
+            <div className="text-[12px] text-[11px] text-slate-200 mt-0.5">
               Created: {formatDateTime(mission.created_at)}
             </div>
           </div>
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
-          <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-semibold bg-white/15 text-white border border-white/20">
+          <span className="text-[12px] px-1.5 py-0.5 rounded text-[9px] font-mono font-semibold bg-white/15 text-white border border-white/20">
             {mission.mission_type}
           </span>
           <StatusBadge status={mission.status} />
@@ -109,19 +109,19 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
       <div className="border-y border-white/15 divide-y divide-white/15">
         <div className="grid grid-cols-2">
           <div className="py-2.5 pr-3">
-            <span className="text-[11px] font-medium text-slate-200 block">
+            <span className="text-[15px] font-medium text-slate-200 block">
               Altitude
             </span>
-            <span className="font-mono tabular-nums font-semibold text-amber-400 text-xs mt-0.5 block">
+            <span className="text-[12px] font-mono tabular-nums font-semibold text-amber-400 text-xs mt-0.5 block">
               {mission.flight_altitude}m{" "}
               {formatAltitudeMode(mission.altitude_mode)}
             </span>
           </div>
           <div className="py-2.5 pl-3 border-l border-white/15">
-            <span className="text-[11px] font-medium text-slate-200 block">
+            <span className="text-[15px] font-medium text-slate-200 block">
               Speed
             </span>
-            <span className="font-mono tabular-nums font-semibold text-[#38bdf8] text-xs mt-0.5 block whitespace-nowrap">
+            <span className="text-[12px] font-mono tabular-nums font-semibold text-[#38bdf8] text-xs mt-0.5 block whitespace-nowrap">
               {mission.horizontal_speed} m/s (
               {Math.round(mission.horizontal_speed * 3.6)} km/h)
             </span>
@@ -130,7 +130,7 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
 
         <div className="grid grid-cols-2">
           <div className="py-2.5 pr-3 min-w-0">
-            <span className="text-[11px] font-medium text-slate-200 block">
+            <span className="text-[15px] font-medium text-slate-200 block">
               Pilot
             </span>
             <span className="font-medium text-white text-xs mt-0.5 block truncate">
@@ -138,7 +138,7 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
             </span>
           </div>
           <div className="py-2.5 pl-3 border-l border-white/15">
-            <span className="text-[11px] font-medium text-slate-200 block">
+            <span className="text-[15px] font-medium text-slate-200 block">
               Takeoff
             </span>
             <span className="font-mono tabular-nums text-white text-xs mt-0.5 block whitespace-nowrap">
@@ -161,7 +161,7 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
           </span>
         </div>
         {mission.drone && (
-          <span className="font-mono tabular-nums text-[11px] font-semibold text-emerald-400 bg-emerald-500/15 px-2.5 py-1 rounded-full border border-emerald-500/30 whitespace-nowrap shrink-0">
+          <span className="font-mono tabular-nums text-[15px] font-semibold text-emerald-400 bg-emerald-500/15 px-2.5 py-1 rounded-full border border-emerald-500/30 whitespace-nowrap shrink-0">
             {mission.drone.serial_number}
           </span>
         )}
@@ -169,7 +169,7 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
 
       {/* 4. Role-Specific Drone Readiness Section (Admin Status vs. Pilot Selection) */}
       {isAdmin && mission.status === "ASSIGNED" && (
-        <div className="text-[11px] px-3 py-2 rounded-xl border border-white/10 bg-white/5 text-slate-200">
+        <div className="text-[15px] px-3 py-2 rounded-xl border border-white/10 bg-white/5 text-slate-200">
           {isPickedUpByAssignedPilot
             ? "✓ Assigned Pilot has picked up this drone and is ready for takeoff."
             : "⏳ Waiting for assigned Pilot to pick up drone in Fleet Dispatch."}
@@ -220,7 +220,7 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
           <button
             type="button"
             onClick={onPlanNewRoute}
-            className="bg-white/10 hover:bg-white/15 active:scale-[0.99] text-[#e5e7eb] py-1.5 px-2.5 rounded-lg text-xs font-medium border border-white/15 transition cursor-pointer flex items-center justify-center gap-1"
+            className="text-[15px] bg-white/10 hover:bg-white/15 active:scale-[0.99] text-[#e5e7eb] py-1.5 px-2.5 rounded-lg text-xs font-medium border border-white/15 transition cursor-pointer flex items-center justify-center gap-1"
           >
             <span>+ New Route</span>
           </button>
@@ -229,7 +229,7 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
             <button
               type="button"
               onClick={() => onStatusChange(mission.id, "CANCELLED")}
-              className="bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 rounded-lg px-2.5 py-1.5 text-xs font-semibold cursor-pointer transition"
+              className="text-[15px] bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 rounded-lg px-2.5 py-1.5 text-xs font-semibold cursor-pointer transition"
             >
               Cancel Mission
             </button>
@@ -252,7 +252,7 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
 
       {!isAdmin && mission.status === "IN_PROGRESS" && (
         <button
-          className="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white py-2 rounded-lg text-xs font-semibold transition cursor-pointer"
+          className="text-[15px] w-full bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white py-2 rounded-lg text-xs font-semibold transition cursor-pointer"
           type="button"
           onClick={() => onStatusChange(mission.id, "COMPLETED")}
         >

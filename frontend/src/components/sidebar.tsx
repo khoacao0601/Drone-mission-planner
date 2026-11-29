@@ -137,11 +137,11 @@ export const Sidebar: React.FC = () => {
     // C. Pilot View-Only (When no mission is selected yet)
     return (
       <div className="p-3 bg-[#14171d] border border-[#282c35] rounded-lg text-[#d1d5db]">
-        <div className="font-semibold flex items-center gap-1.5 text-white">
+        <div className="text-[15px] font-semibold flex items-center gap-1.5 text-white">
           <span className="w-2 h-2 rounded-full bg-[#2b85e4]" />{" "}
           <span>Pilot Mode Active</span>
         </div>
-        <p className="text-[11px] text-[#9ca3af] mt-1">
+        <p className="text-[12px] text-[#9ca3af] mt-1">
           Read-only access: Select an assigned mission below to view 3D flight
           trajectory.
         </p>

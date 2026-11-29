@@ -14,7 +14,7 @@
     return (
         <div className="space-y-2">
         <div className="flex justify-between items-center">
-            <h3 className="text-sm font-semibold text-white">Missions: </h3>
+            <h3 className="text-[18px] text-sm font-semibold text-white">Missions: </h3>
         </div>
 
         <div className="divide-y divide-white/10">
@@ -38,27 +38,27 @@
                     className="flex-1 flex items-center justify-between gap-2 text-left cursor-pointer min-w-0"
                 >
                     <div className="flex items-start gap-2.5 min-w-0">
-                    <span className="text-[11px] font-mono tabular-nums text-slate-300 w-3 shrink-0 mt-0.5">
+                    <span className="text-[15px] font-mono tabular-nums text-slate-300 w-3 shrink-0 mt-0.5">
                         {index + 1}
                     </span>
                     <div className="min-w-0 space-y-0.5">
-                        <div className="text-xs font-medium text-white truncate">
+                        <div className="text-[15px] text-xs font-medium text-white truncate">
                         {m.name}
                         </div>
                         <div className="text-[11px] text-slate-200 flex items-center gap-1.5">
-                        <span className="font-mono text-[#60a5fa]">
+                        <span className="text-[15px] font-mono text-[#60a5fa]">
                             {m.waypoints.length} pts
                         </span>
                         {m.drone && (
                             <>
                             <span>•</span>
-                            <span className="font-mono">
+                            <span className="text-[15px] font-mono">
                                 {m.drone.serial_number}
                             </span>
                             </>
                         )}
                         </div>
-                        <div className="text-[11px] text-slate-200">
+                        <div className="text-[12px] text-[11px] text-slate-200">
                         {m.assigned_to ? m.assigned_to.email : "Unassigned"}
                         </div>
                     </div>

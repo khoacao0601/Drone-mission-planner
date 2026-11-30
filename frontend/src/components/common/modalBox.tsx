@@ -8,10 +8,10 @@ type ModalVariant = "warning" | "danger" | "info";
 type ModalSize = "sm" | "md" | "lg" | "xl";
 
 const SIZE_CLASSES: Record<ModalSize, string> = {
-    sm: "max-w-sm", 
+    sm: "max-w-sm",
     md: "max-w-md",
-    lg: "max-w-lg", 
-    xl: "max-w-2xl", 
+    lg: "max-w-lg",
+    xl: "max-w-2xl",
 };
 
 interface ModalBoxProps {
@@ -72,10 +72,10 @@ export const ModalBox: React.FC<ModalBoxProps> = ({
     const styles = VARIANT_STYLES[variant];
 
     return createPortal(
-        <div
-            role="dialog"
-            aria-modal="true"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+        <dialog
+        open
+        aria-modal="true"
+        className="fixed inset-0 z-50 m-0 h-screen w-screen max-w-none max-h-none border-0 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
         >
         <div
             className={`bg-[#111622]/90 backdrop-blur-xl border border-white/15 rounded-2xl p-5 ${SIZE_CLASSES[size]} w-full max-h-[85vh] overflow-y-auto shadow-2xl space-y-4 text-[#e5e7eb]`}
@@ -110,7 +110,7 @@ export const ModalBox: React.FC<ModalBoxProps> = ({
             </button>
             </div>
         </div>
-        </div>,
+        </dialog>,
         document.body,
     );
 };

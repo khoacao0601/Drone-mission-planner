@@ -62,7 +62,7 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
   };
 
   // Admin saves mission
-  const handleSave = async (e: React.FormEvent) => {
+  const handleSave = (e: React.FormEvent) => {
     const minWaypoints = missionType === "AREA" ? 3 : 2;
 
     e.preventDefault();

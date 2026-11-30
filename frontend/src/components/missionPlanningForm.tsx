@@ -93,7 +93,7 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
     >
       {/* Header + Subtle Clear Action */}
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-white">Mission Planning</h3>
+        <h2 className="text-sm font-semibold text-white">Mission Planning</h2>
         {waypoints.length > 0 && (
           <button
             type="button"
@@ -124,19 +124,19 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
         />
       </div>
 
-      {/* 2. Flight Mode Segmented Toggle */}
+      {/* 2. Flight Mode Tabs */}
       <div className="space-y-1">
         <span className="text-[15px] font-medium text-slate-200">
           Flight Mode
         </span>
-        <div className="grid grid-cols-2 gap-1 bg-[#0b0d12]/60 p-1 rounded-lg border border-white/15">
+        <div className="flex gap-5 border-b border-white/15">
           <button
             type="button"
             onClick={() => setMissionType("LINEAR")}
-            className={`text-[15px] py-1.5 px-2 rounded-md text-xs font-medium transition cursor-pointer ${
+            className={`pb-2 text-xs font-medium border-b-2 transition cursor-pointer ${
               missionType === "LINEAR"
-                ? "bg-white/15 text-white"
-                : "text-slate-300 hover:text-white"
+                ? "border-[#2563eb] text-white"
+                : "border-transparent text-slate-400 hover:text-white"
             }`}
           >
             Waypoint
@@ -144,10 +144,10 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
           <button
             type="button"
             onClick={() => setMissionType("AREA")}
-            className={`text-[15px] py-1.5 px-2 rounded-md text-xs font-medium transition cursor-pointer ${
+            className={`pb-2 text-xs font-medium border-b-2 transition cursor-pointer ${
               missionType === "AREA"
-                ? "bg-white/15 text-white"
-                : "text-slate-300 hover:text-white"
+                ? "border-[#2563eb] text-white"
+                : "border-transparent text-slate-400 hover:text-white"
             }`}
           >
             Area Patrol
@@ -161,7 +161,7 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
           <span className="text-[15px] font-medium text-slate-200">
             Altitude
           </span>
-          <span className="font-mono tabular-nums font-semibold text-amber-400">
+          <span className="font-mono tabular-nums font-semibold text-white">
             {altitude}m
           </span>
         </div>
@@ -172,7 +172,7 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
           step="10"
           value={altitude}
           onChange={(e) => setAltitude(Number(e.target.value))}
-          className="w-full accent-amber-500 cursor-pointer h-1 bg-white/15 rounded-lg"
+          className="w-full accent-[#2563eb] cursor-pointer h-1 bg-white/15 rounded-lg"
         />
       </div>
 
@@ -194,7 +194,7 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
           step="1"
           value={speed}
           onChange={(e) => setSpeed(Number(e.target.value))}
-          className="w-full accent-[#38bdf8] cursor-pointer h-1 bg-white/15 rounded-lg"
+          className="w-full accent-[#2563eb] cursor-pointer h-1 bg-white/15 rounded-lg"
         />
       </div>
 
@@ -204,7 +204,7 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
             <span className="text-[15px] font-medium text-slate-200">
               Grid Spacing
             </span>
-            <span className="font-mono tabular-nums font-medium text-emerald-400">
+            <span className="font-mono tabular-nums font-medium text-white">
               {gridSpacing} m
             </span>
           </div>
@@ -215,7 +215,7 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
             step="5"
             value={gridSpacing}
             onChange={(e) => setGridSpacing(Number(e.target.value))}
-            className="w-full accent-emerald-500 cursor-pointer h-1 bg-white/15 rounded-lg"
+            className="w-full accent-[#2563eb] cursor-pointer h-1 bg-white/15 rounded-lg"
           />
         </div>
       )}
@@ -296,7 +296,9 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
                 </span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-[15px] text-slate-400">Altitude / Speed</span>
+                <span className="text-[15px] text-slate-400">
+                  Altitude / Speed
+                </span>
                 <span className="text-[15px] font-mono text-slate-200">
                   {altitude}m • {speed} m/s
                 </span>
@@ -317,7 +319,9 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
               </div>
               <div className="flex justify-between gap-2">
                 <span className="text-[15px] text-slate-400">Pilot</span>
-                <span className="text-[15px] text-slate-200">{selectedPilotLabel}</span>
+                <span className="text-[15px] text-slate-200">
+                  {selectedPilotLabel}
+                </span>
               </div>
             </div>
 

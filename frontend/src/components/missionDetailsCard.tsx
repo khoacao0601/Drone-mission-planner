@@ -112,7 +112,7 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
             <span className="text-[15px] font-medium text-slate-200 block">
               Altitude
             </span>
-            <span className="text-[12px] font-mono tabular-nums font-semibold text-amber-400 text-xs mt-0.5 block">
+            <span className="text-[12px] font-mono tabular-nums font-semibold text-white mt-0.5 block">
               {mission.flight_altitude}m{" "}
               {formatAltitudeMode(mission.altitude_mode)}
             </span>
@@ -121,7 +121,7 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
             <span className="text-[15px] font-medium text-slate-200 block">
               Speed
             </span>
-            <span className="text-[12px] font-mono tabular-nums font-semibold text-[#38bdf8] text-xs mt-0.5 block whitespace-nowrap">
+            <span className="text-[12px] font-mono tabular-nums font-semibold text-whit mt-0.5 block whitespace-nowrap">
               {mission.horizontal_speed} m/s (
               {Math.round(mission.horizontal_speed * 3.6)} km/h)
             </span>
@@ -153,7 +153,7 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
       {/* 3. Assigned Drone Row */}
       <div className="flex justify-between items-center gap-2">
         <div className="min-w-0">
-          <span className="text-[10px] uppercase tracking-wider font-medium text-slate-300 block">
+          <span className="text-[12px] uppercase tracking-wider font-medium text-slate-300 block">
             {isAlternativeLog ? "Active Alternative Drone" : "Assigned Drone"}
           </span>
           <span className="font-semibold text-white text-sm mt-1 block truncate">
@@ -161,7 +161,7 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
           </span>
         </div>
         {mission.drone && (
-          <span className="font-mono tabular-nums text-[15px] font-semibold text-emerald-400 bg-emerald-500/15 px-2.5 py-1 rounded-full border border-emerald-500/30 whitespace-nowrap shrink-0">
+          <span className="font-mono tabular-nums text-[15px] font-semibold font-mono tabular-nums text-xs font-medium text-slate-200 bg-white/[0.06] px-2.5 py-1 rounded-md border border-white/10 whitespace-nowrap shrink-0 whitespace-nowrap shrink-0">
             {mission.drone.serial_number}
           </span>
         )}

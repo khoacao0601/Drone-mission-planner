@@ -275,7 +275,7 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
         onCancel={() => setShowDeployConfirm(false)}
         onConfirm={() => {
           setShowDeployConfirm(false);
-          submitMission();
+          submitMission().catch(console.error);
         }}
         message={
           <div className="space-y-3">

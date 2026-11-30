@@ -87,9 +87,7 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
 
   return (
     <form
-      onSubmit={(e) => {
-        void handleSave(e);
-      }}
+      onSubmit={handleSave}
       className="space-y-3.5 border-b border-white/15 pb-4"
     >
       {/* Header + Subtle Clear Action */}
@@ -277,7 +275,7 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
         onCancel={() => setShowDeployConfirm(false)}
         onConfirm={() => {
           setShowDeployConfirm(false);
-          void submitMission();
+          submitMission();
         }}
         message={
           <div className="space-y-3">

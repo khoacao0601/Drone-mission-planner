@@ -72,7 +72,7 @@ export const MapViewer: React.FC = () => {
       zoom: 16,
       pitch: 55,
       bearing: -20,
-      transitionDuration: 1000,
+      transitionDuration: 5000,
       transitionInterpolator: new FlyToInterpolator(),
     }));
   }, [selectedMission]);

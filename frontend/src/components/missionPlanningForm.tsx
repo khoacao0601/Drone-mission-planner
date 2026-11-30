@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Khoa Cao. All rights reserved.
 
 import React, { useState } from "react";
-import { createPortal } from "react-dom";
+import { ModalBox } from "./common/modalBox";
 import { useMissionStore } from "../store/useMissionStore";
 import { missionAPI } from "../services/api";
 import type { MissionPlanningFormProps } from "../types/missions";
@@ -27,7 +27,8 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
   const [pilotId, setPilotId] = useState<number | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [droneId, setDroneId] = useState<number | null>(null);
-  const [showNoDroneConfirm, setShowNoDroneConfirm] = useState(false);
+  const [showDeployConfirm, setShowDeployConfirm] = useState(false);
+  const [warningMessage, setWarningMessage] = useState<string | null>(null);
 
   const submitMission = async () => {
     setIsSaving(true);
@@ -50,10 +51,10 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
       onMissionCreated();
       setDroneId(null);
       setPilotId(null);
-      setShowNoDroneConfirm(false);
+      setShowDeployConfirm(false);
     } catch (error) {
       console.error(error);
-      alert(
+      setWarningMessage(
         "Failed to deploy mission. Please check your connection or permissions.",
       );
     } finally {
@@ -62,30 +63,32 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
   };
 
   // Admin saves mission
-  const handleSave = async (e: React.FormEvent) => {
+  const handleSave = (e: React.FormEvent) => {
     const minWaypoints = missionType === "AREA" ? 3 : 2;
 
     e.preventDefault();
-    if (!name || waypoints.length < minWaypoints) {
-      alert(
-        `Please enter mission name and select at least ${minWaypoints} waypoints on the map.`,
+    if (!name.trim() || waypoints.length < minWaypoints) {
+      setWarningMessage(
+        `Please enter a mission name and select at least ${minWaypoints} waypoints on the map.`,
       );
       return;
     }
 
-    if (!droneId) {
-      setShowNoDroneConfirm(true);
-      return;
-    }
-
-    await submitMission();
+    setShowDeployConfirm(true);
   };
+
+  const selectedDrone = drones.find((d) => d.id === droneId);
+  const selectedDroneLabel = selectedDrone
+    ? `${selectedDrone.name} (${selectedDrone.serial_number})`
+    : "Any Available Drone";
+
+  let selectedPilotLabel = "Unassigned";
+  if (pilotId === 2) selectedPilotLabel = "pilot1@flyby.com";
+  if (pilotId === 3) selectedPilotLabel = "pilot2@flyby.com";
 
   return (
     <form
-      onSubmit={(e) => {
-        void handleSave(e);
-      }}
+      onSubmit={handleSave}
       className="space-y-3.5 border-b border-white/15 pb-4"
     >
       {/* Header + Subtle Clear Action */}
@@ -264,61 +267,78 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
         {isSaving ? "Deploying..." : "Deploy Mission"}
       </button>
 
-      {showNoDroneConfirm &&
-        createPortal(
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 select-none">
-            <div className="bg-[#111622]/85 backdrop-blur-xl border border-white/15 rounded-2xl p-5 max-w-sm w-full shadow-2xl space-y-4 text-[#e5e7eb]">
-              <div className="flex items-center gap-2.5 text-amber-400">
-                <svg
-                  className="w-5 h-5 shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-                  />
-                </svg>
-                <h4 className="text-sm font-semibold text-white">
-                  No Drone Assigned
-                </h4>
+      <ModalBox
+        isOpen={showDeployConfirm}
+        size="xl"
+        variant={droneId ? "info" : "warning"}
+        title="Confirm Mission Deployment"
+        cancelText="Cancel"
+        confirmText="Confirm & Deploy"
+        isLoading={isSaving}
+        onCancel={() => setShowDeployConfirm(false)}
+        onConfirm={() => {
+          setShowDeployConfirm(false);
+          submitMission().catch(console.error);
+        }}
+        message={
+          <div className="space-y-3">
+            <div className="bg-white/5 border border-white/10 rounded-xl p-3 space-y-1.5 text-xs">
+              <div className="flex justify-between gap-2">
+                <span className="text-[15px] text-slate-400">Mission Name</span>
+                <span className="text-[15px] font-semibold text-white text-right">
+                  {name}
+                </span>
               </div>
-
-              <p className="text-xs text-[#d1d5db] leading-relaxed">
-                If you do not pick a specific drone, the Pilot will have full
-                authority to choose and pick up any available drone from the
-                depot for this mission.
-              </p>
-
-              <div className="flex gap-2.5 pt-1">
-                <button
-                  type="button"
-                  onClick={() => setShowNoDroneConfirm(false)}
-                  disabled={isSaving}
-                  className="flex-1 bg-white/10 hover:bg-white/15 border border-white/15 text-[#e5e7eb] py-2 rounded-lg text-xs font-medium transition cursor-pointer disabled:opacity-50"
+              <div className="flex justify-between gap-2">
+                <span className="text-[15px] text-slate-400">Flight Mode</span>
+                <span className="text-[15px] text-slate-200">
+                  {missionType === "AREA" ? "Area Patrol" : "Waypoint"}
+                </span>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span className="text-[15px] text-slate-400">Altitude / Speed</span>
+                <span className="text-[15px] font-mono text-slate-200">
+                  {altitude}m • {speed} m/s
+                </span>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span className="text-[15px] text-slate-400">Waypoints</span>
+                <span className="text-[15px] font-mono text-sky-400">
+                  {waypoints.length} pts
+                </span>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span className="text-[15px] text-slate-400">Drone</span>
+                <span
+                  className={droneId ? "text-emerald-400" : "text-amber-400"}
                 >
-                  Back
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowNoDroneConfirm(false);
-                    void submitMission();
-                  }}
-                  disabled={isSaving}
-                  className="flex-1 bg-[#2563eb] hover:bg-[#1d4ed8] text-white py-2 rounded-lg text-xs font-semibold transition cursor-pointer disabled:opacity-50"
-                >
-                  Agree
-                </button>
+                  {selectedDroneLabel}
+                </span>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span className="text-[15px] text-slate-400">Pilot</span>
+                <span className="text-[15px] text-slate-200">{selectedPilotLabel}</span>
               </div>
             </div>
-          </div>,
-          document.body,
-        )}
+
+            {!droneId && (
+              <p className="text-[12px] text-amber-300 bg-amber-500/10 border border-amber-500/25 rounded-lg p-2.5 leading-relaxed">
+                No specific drone assigned — the Pilot will have authority to
+                pick any available drone from the depot.
+              </p>
+            )}
+          </div>
+        }
+      />
+
+      <ModalBox
+        isOpen={warningMessage !== null}
+        variant="warning"
+        title="Action Required"
+        message={warningMessage}
+        confirmText="OK"
+        onConfirm={() => setWarningMessage(null)}
+      />
     </form>
   );
 };

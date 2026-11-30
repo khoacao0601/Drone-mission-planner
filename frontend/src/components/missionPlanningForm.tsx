@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { useMissionStore } from "../store/useMissionStore";
 import { missionAPI } from "../services/api";
 import type { MissionPlanningFormProps } from "../types/missions";
+import { RotateCcw } from "lucide-react";
 
 export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
   drones = [],
@@ -94,9 +95,11 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
           <button
             type="button"
             onClick={clearWaypoint}
-            className="text-[11px] text-[#9ca3af] hover:text-red-400 transition cursor-pointer"
+            title="Clear all plotted waypoints on the map"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 transition cursor-pointer"
           >
-            Clear ({waypoints.length})
+            <RotateCcw className="w-3 h-3" />
+            <span>Clear {waypoints.length} pts</span>
           </button>
         )}
       </div>
@@ -152,7 +155,9 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
       {/* 3. Altitude (Minimal Slider) */}
       <div className="space-y-1.5 pt-0.5">
         <div className="flex justify-between items-center text-xs">
-          <span className="text-[15px] font-medium text-slate-200">Altitude</span>
+          <span className="text-[15px] font-medium text-slate-200">
+            Altitude
+          </span>
           <span className="font-mono tabular-nums font-semibold text-amber-400">
             {altitude}m
           </span>
@@ -193,7 +198,9 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
       {missionType === "AREA" && (
         <div className="space-y-1.5">
           <div className="flex justify-between items-center text-xs">
-            <span className="text-[15px] font-medium text-slate-200">Grid Spacing</span>
+            <span className="text-[15px] font-medium text-slate-200">
+              Grid Spacing
+            </span>
             <span className="font-mono tabular-nums font-medium text-emerald-400">
               {gridSpacing} m
             </span>

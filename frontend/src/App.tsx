@@ -63,7 +63,7 @@ function App() {
       <Header activePage={activePage} onNavigate={handleNavigate} />
       <main className="relative flex-1 w-full h-full overflow-hidden">
         {/* Keep MapViewer mounted at all times so WebGL/Mapbox never reloads! */}
-        <MapViewer />
+        <MapViewer showHud={activePage === "PLANNER"} />
 
         {activePage === "PLANNER" ? (
           <Sidebar />

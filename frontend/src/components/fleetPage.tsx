@@ -148,10 +148,10 @@ export const FleetPage: React.FC = () => {
             <h2 className="text-xl md:text-2xl font-bold text-white tracking-tight">
               Fleet Dispatch
             </h2>
-            <p className="text-xs text-slate-300 mt-1">
+            <p className="text-xs text-slate-300 mt-1 max-w-lg">
               {isAdmin
-                ? "Monitor fleet assignments, active operator check-outs, and pickup/release audit timestamps."
-                : "Check out hardware before field deployment, resolve unavailable mission drones, and release units after duty."}
+                ? "Manage depot availability, maintenance status, and active assignments."
+                : "Pick up assigned units, choose available drones, and release after duty."}
             </p>
           </div>
           <button
@@ -191,7 +191,7 @@ export const FleetPage: React.FC = () => {
             <span className="text-[15px] font-medium text-slate-300">
               Available in Depot
             </span>
-            <div className="text-2xl font-bold font-mono tabular-nums text-emerald-400 mt-1">
+            <div className="text-2xl font-bold font-mono tabular-nums text-white mt-1">
               {availableDrones.length}
             </div>
           </div>
@@ -199,7 +199,7 @@ export const FleetPage: React.FC = () => {
             <span className="text-[15px] font-medium text-slate-300">
               Checked Out
             </span>
-            <div className="text-2xl font-bold font-mono tabular-nums text-[#38bdf8] mt-1">
+            <div className="text-2xl font-bold font-mono tabular-nums text-white mt-1">
               {drones.filter((d) => d.status === "IN_MISSION").length}
             </div>
           </div>
@@ -207,7 +207,7 @@ export const FleetPage: React.FC = () => {
             <span className="text-[15px] font-medium text-slate-300">
               In Maintenance
             </span>
-            <div className="text-2xl font-bold font-mono tabular-nums text-amber-400 mt-1">
+            <div className="text-2xl font-bold font-mono tabular-nums text-white mt-1">
               {drones.filter((d) => d.status === "MAINTENANCE").length}
             </div>
           </div>
@@ -298,7 +298,7 @@ export const FleetPage: React.FC = () => {
                             )}
 
                             {(isUnavailable || isPilotChoice) && (
-                              <div className="flex flex-wrap items-center gap-2 bg-amber-500/10 border border-amber-500/25 px-3 py-1.5 rounded-xl">
+                              <div className="flex flex-wrap items-center gap-2.5">
                                 <span className="text-[15px] text-amber-200">
                                   {isPilotChoice
                                     ? "Pilot Choice — Select unit:"
@@ -338,7 +338,7 @@ export const FleetPage: React.FC = () => {
                                       Number(selectedAlt),
                                     )
                                   }
-                                  className="text-[15px] bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-medium px-3 py-1 rounded-full cursor-pointer transition disabled:opacity-40"
+                                  className="text-[15px] bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-medium px-3.5 py-1.5 rounded-full cursor-pointer transition disabled:opacity-40"
                                 >
                                   {isPilotChoice
                                     ? "Pick & Assign"
@@ -514,14 +514,11 @@ export const FleetPage: React.FC = () => {
                           (m) => m.drone_id === d.id,
                         );
 
-                        let statusBadgeClass =
-                          "bg-amber-500/15 text-amber-300 border-amber-500/30";
+                        let statusDotColor = "bg-amber-400";
                         if (d.status === "AVAILABLE") {
-                          statusBadgeClass =
-                            "bg-emerald-500/15 text-emerald-400 border-emerald-500/30";
+                          statusDotColor = "bg-emerald-400";
                         } else if (d.status === "IN_MISSION") {
-                          statusBadgeClass =
-                            "bg-sky-500/15 text-sky-300 border-sky-500/30";
+                          statusDotColor = "bg-[#2563eb]";
                         }
 
                         return (
@@ -546,17 +543,20 @@ export const FleetPage: React.FC = () => {
 
                             {/* 3. Status */}
                             <td className="py-3 px-4 whitespace-nowrap">
-                              <span
-                                className={`px-2.5 py-0.5 rounded-full text-[15px] font-semibold border ${statusBadgeClass}`}
-                              >
-                                {d.status}
-                              </span>
+                              <td className="py-3 px-4 whitespace-nowrap">
+                                <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-white/[0.06] border border-white/10 text-xs font-mono font-medium text-slate-200">
+                                  <span
+                                    className={`w-1.5 h-1.5 rounded-full ${statusDotColor}`}
+                                  />
+                                  {d.status}
+                                </span>
+                              </td>
                             </td>
 
                             {/* 4. Assignment */}
                             <td className="py-3.5 px-5">
                               {requiredForMissions.length > 0 ? (
-                                <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-[#2563eb]/20 text-sky-300 border border-[#2563eb]/40 whitespace-nowrap">
+                                <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-white/10 text-white border border-white/15 whitespace-nowrap">
                                   {requiredForMissions
                                     .map((m) => m.name)
                                     .join(", ")}
@@ -646,7 +646,7 @@ export const FleetPage: React.FC = () => {
 
               {/* Pagination Footer */}
               <div className="px-4 py-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-300">
-                <span className="font-mono tabular-nums text-[11px]">
+                <span className="font-mono tabular-nums text-[12px]">
                   {filteredDrones.length === 0
                     ? "Showing 0 units"
                     : `Showing ${startIndex + 1}–${Math.min(

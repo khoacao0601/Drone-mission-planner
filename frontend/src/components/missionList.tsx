@@ -14,7 +14,7 @@
     return (
         <div className="space-y-2">
         <div className="flex justify-between items-center">
-            <h3 className="text-[18px] text-sm font-semibold text-white">Missions: </h3>
+            <h2 className="text-[18px] text-sm font-semibold text-white">Missions: </h2>
         </div>
 
         <div className="divide-y divide-white/10">

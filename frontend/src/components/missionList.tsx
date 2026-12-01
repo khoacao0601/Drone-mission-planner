@@ -42,7 +42,7 @@
                         {index + 1}
                     </span>
                     <div className="min-w-0 space-y-0.5">
-                        <div className="text-[15px] text-xs font-medium text-white truncate">
+                        <div className="text-[15px] font-medium text-white truncate">
                         {m.name}
                         </div>
                         <div className="text-[11px] text-slate-200 flex items-center gap-1.5">

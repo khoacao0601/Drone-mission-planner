@@ -31,7 +31,7 @@ export const StatusBadge: React.FC<{ status: MissionStatus }> = ({ status }) => 
     const style = STATUS_STYLES[status] || DEFAULT_STYLE;
 
     return (
-        <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded border text-[12px] font-mono font-medium uppercase ${style.badge}`}>
+        <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded border text-[11px] font-mono font-medium uppercase whitespace-nowrap shrink-0 ${style.badge}`}>
             <span className={`w-1.5 h-1.5 rounded-full ${style.dot}`} />
             {status.replace("_", " ")}
         </span>

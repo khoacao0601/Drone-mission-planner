@@ -60,7 +60,7 @@ export const Sidebar: React.FC = () => {
     formattedArea = `${Math.round(liveArea)} m²`;
   }
 
-  // 1. Fetch missions list from backend
+  // Fetch missions list from backend
   const fetchMissions = () => {
     missionAPI.getMissions().then(setMissions).catch(console.error);
     droneAPI.getDrones().then(setDrones).catch(console.error);
@@ -74,7 +74,7 @@ export const Sidebar: React.FC = () => {
     fetchMissions();
   }, [user]);
 
-  // 2. Admin deletes mission
+  // Admin deletes mission
   const handleDelete = async (id: number) => {
     try {
       if (!confirm("Are you sure you want to delete this mission?")) return;
@@ -182,7 +182,7 @@ export const Sidebar: React.FC = () => {
 
   return (
     <aside className="absolute top-4 left-4 max-h-[calc(100vh-5.5rem)] z-10 w-80 md:w-[340px] bg-[#0d111a]/65 text-[#e5e7eb] rounded-2xl border border-white/15 backdrop-blur-md shadow-2xl flex flex-col text-xs select-none transition-all overflow-hidden">
-      {/* 1. FIXED TOP TELEMETRY STRIP */}
+      {/* Telemetry summary */}
       <div className="px-5 py-4 border-b border-white/15 shrink-0 relative">
         <button
           onClick={() => setIsCollapsed(true)}
@@ -231,7 +231,7 @@ export const Sidebar: React.FC = () => {
         </div>
       </div>
 
-      {/* 2. SCROLLABLE BODY: Active Section + Mission List */}
+      {/* Active Section + Mission List */}
       <div className="flex-1 overflow-y-auto p-5 space-y-4">
         {renderActiveSection()}
 

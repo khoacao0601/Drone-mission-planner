@@ -124,7 +124,7 @@ export const MapViewer: React.FC<{ showHud?: boolean }> = ({ showHud = true }) =
     lineWidthUnits: "pixels",
   });
 
-  // 1. Semi-transparent area fill (>= 3 points, AREA only)
+  // Semi-transparent area fill (>= 3 points, AREA only)
   const polygonLayer = new PolygonLayer({
     id: "area-fill",
     data:
@@ -136,7 +136,7 @@ export const MapViewer: React.FC<{ showHud?: boolean }> = ({ showHud = true }) =
     stroked: false, // Disable default black outline of Deck.gl PolygonLayer
   });
 
-  // 2. Vertical drop lines down to the ground (both AREA and LINEAR)
+  // Vertical drop lines down to the ground (both AREA and LINEAR)
   const dropLinesLayer = new LineLayer({
     id: "drop-lines",
     data: orderedWaypoints,
@@ -148,7 +148,7 @@ export const MapViewer: React.FC<{ showHud?: boolean }> = ({ showHud = true }) =
     getWidth: 2.5,
   });
 
-  // 3. 3D Flight path trajectory: Close loop around perimeter for complete circuit
+  // 3D Flight path trajectory: Close loop around perimeter for complete circuit
   const flightPathCoordinates =
     isAreaMission && orderedWaypoints.length >= 3
       ? [...coordinates, coordinates[0]]
@@ -165,7 +165,7 @@ export const MapViewer: React.FC<{ showHud?: boolean }> = ({ showHud = true }) =
     jointRounded: true,
   });
 
-  // 3b. Internal Lawnmower Survey Grid Path (Blue zigzag inside AREA polygon)
+  // Internal Lawnmower Survey Grid Path (Blue zigzag inside AREA polygon)
   const surveyGridLayer = new PathLayer({
     id: "survey-grid-path",
     data: surveyGridCoordinates.length >= 2 ? [{ path: surveyGridCoordinates }] : [],
@@ -177,7 +177,7 @@ export const MapViewer: React.FC<{ showHud?: boolean }> = ({ showHud = true }) =
     jointRounded: true,
   });
 
-  // 3c. White camera trigger dots along the blue survey lines
+  // White camera trigger dots along the blue survey lines
   const surveyDotsLayer = new ScatterplotLayer({
     id: "survey-grid-dots",
     data: surveyDots,
@@ -187,7 +187,7 @@ export const MapViewer: React.FC<{ showHud?: boolean }> = ({ showHud = true }) =
     getFillColor: [255, 255, 255, 230],
   });
 
-  // 4. Waypoint markers: Tactical high-visibility amber-gold bullseye points
+  // Waypoint markers: Tactical high-visibility amber-gold bullseye points
   const markersLayer = new ScatterplotLayer({
     id: "markers",
     data: orderedWaypoints,

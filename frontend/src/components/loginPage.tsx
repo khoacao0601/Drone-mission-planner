@@ -72,7 +72,7 @@ export const LoginPage: React.FC = () => {
 
     return (
         <div className="min-h-screen w-screen relative overflow-hidden select-none flex flex-col justify-center items-center px-4">
-        {/* 1. BACKGROUND LAYER: SKY (TOP) & EARTH (BOTTOM) */}
+        {/* BACKGROUND LAYER: SKY (TOP) & EARTH (BOTTOM) */}
         <div className="absolute inset-0 pointer-events-none flex flex-col">
             {/* Top half: Sky atmospheric gradient */}
             <div className="h-1/2 w-full bg-gradient-to-b from-sky-950 via-[#0a2540] to-[#0f172a] relative">
@@ -88,7 +88,7 @@ export const LoginPage: React.FC = () => {
             </div>
         </div>
 
-        {/* 2. 3D FLIGHT PATH & GOLDEN DROP-LINES LAYER */}
+        {/* 3D FLIGHT PATH & GOLDEN DROP-LINES LAYER */}
         <svg
             className="absolute inset-0 w-full h-full pointer-events-none z-0"
             xmlns="http://www.w3.org/2000/svg"
@@ -137,7 +137,7 @@ export const LoginPage: React.FC = () => {
             <circle cx="1180" cy="310" r="5" fill="#ffffff" stroke="#00f0ff" strokeWidth="2.5" />
         </svg>
 
-        {/* 3. LOGIN FORM CARD (TACTICAL GLASSMORPHISM) */}
+        {/* LOGIN FORM CARD (TACTICAL GLASSMORPHISM) */}
         <div className="relative z-10 w-full max-w-md bg-gray-900/85 border border-sky-500/30 rounded-2xl shadow-2xl p-6 md:p-8 backdrop-blur-xl">
             {/* Header Title */}
             <div className="text-center mb-6">

@@ -58,7 +58,6 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
 
   return (
     <div className="space-y-3.5 border-b border-white/15 pb-4">
-      {/* 1. Header Row: Back Button + Mission Title + Badges */}
       <div className="flex justify-between items-start gap-2">
         <div className="flex items-start gap-2.5 min-w-0">
           <button
@@ -105,7 +104,6 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
         </div>
       )}
 
-      {/* 2. Flat 2x2 Technical Specs Grid with Hairline Dividers */}
       <div className="border-y border-white/15 divide-y divide-white/15">
         <div className="grid grid-cols-2">
           <div className="py-2.5 pr-3">
@@ -150,7 +148,6 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
         </div>
       </div>
 
-      {/* 3. Assigned Drone Row */}
       <div className="flex justify-between items-center gap-2">
         <div className="min-w-0">
           <span className="text-[12px] uppercase tracking-wider font-medium text-slate-300 block">
@@ -167,7 +164,6 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
         )}
       </div>
 
-      {/* 4. Role-Specific Drone Readiness Section (Admin Status vs. Pilot Selection) */}
       {isAdmin && mission.status === "ASSIGNED" && (
         <div className="text-[15px] px-3 py-2 rounded-xl border border-white/10 bg-white/5 text-slate-200">
           {isPickedUpByAssignedPilot
@@ -214,7 +210,6 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
         </div>
       )}
 
-      {/* 5. Admin Controls */}
       {isAdmin && (
         <div className="grid grid-cols-2 gap-2 pt-0.5">
           <button

@@ -14,7 +14,7 @@ export const api = axios.create({
     withCredentials: true, // allow sending and receiving HttpOnly cookies across origins
 });
 
-// 1. Request Interceptor: Attach Access Token from RAM (Zustand)
+// Request Interceptor: Attach Access Token from RAM (Zustand)
 api.interceptors.request.use((config) => {
     const token = useAuthStore.getState().token;
     if (token) {
@@ -23,7 +23,7 @@ api.interceptors.request.use((config) => {
     return config;
 });
 
-// 2. Response Interceptor: Silent Refresh on 401 Unauthorized
+// Response Interceptor: Silent Refresh on 401 Unauthorized
 api.interceptors.response.use(
     (response) => response,
     async (error) => {
@@ -53,7 +53,7 @@ api.interceptors.response.use(
     }
 );
 
-// 3. Auth API calls
+// Auth API calls
 export const authAPI = {
     // Log in with email & password
     login: async (email: string, password: string) => {
@@ -72,7 +72,7 @@ export const authAPI = {
     },
 };
 
-// 4. Mission API calls
+// Mission API calls
 export const missionAPI = {
     getMissions: async (): Promise<Mission[]> => {
         const response = await api.get<Mission[]>('/missions/');
@@ -108,7 +108,7 @@ export const missionAPI = {
     }
 };
 
-// 5. Drone API calls
+// Drone API calls
 export const droneAPI = {
     getDrones: async (): Promise<Drone[]> => {
         const response = await api.get<Drone[]>('/drones/');

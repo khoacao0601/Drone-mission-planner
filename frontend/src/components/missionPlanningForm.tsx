@@ -107,7 +107,6 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
         )}
       </div>
 
-      {/* 1. Mission Name */}
       <div className="space-y-1">
         <label
           htmlFor="mission-name-input"
@@ -124,19 +123,18 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
         />
       </div>
 
-      {/* 2. Flight Mode Tabs */}
-      <div className="space-y-1">
-        <span className="text-[15px] font-medium text-slate-200">
+      <div className="space-y-1.5">
+        <span className="text-[15px] font-medium text-slate-200 block">
           Flight Mode
         </span>
-        <div className="flex gap-5 border-b border-white/15">
+        <div className="grid grid-cols-2 gap-2">
           <button
             type="button"
             onClick={() => setMissionType("LINEAR")}
-            className={`pb-2 text-xs font-medium border-b-2 transition cursor-pointer ${
+            className={`py-2 px-3 rounded-lg text-xs font-medium border transition cursor-pointer ${
               missionType === "LINEAR"
-                ? "border-[#2563eb] text-white"
-                : "border-transparent text-slate-400 hover:text-white"
+                ? "bg-[#2563eb] border-[#2563eb] text-white shadow-sm shadow-[#2563eb]/25"
+                : "bg-[#0b0d12]/60 border-white/15 text-slate-300 hover:text-white hover:border-white/30"
             }`}
           >
             Waypoint
@@ -144,10 +142,10 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
           <button
             type="button"
             onClick={() => setMissionType("AREA")}
-            className={`pb-2 text-xs font-medium border-b-2 transition cursor-pointer ${
+            className={`py-2 px-3 rounded-lg text-xs font-medium border transition cursor-pointer ${
               missionType === "AREA"
-                ? "border-[#2563eb] text-white"
-                : "border-transparent text-slate-400 hover:text-white"
+                ? "bg-[#2563eb] border-[#2563eb] text-white shadow-sm shadow-[#2563eb]/25"
+                : "bg-[#0b0d12]/60 border-white/15 text-slate-300 hover:text-white hover:border-white/30"
             }`}
           >
             Area Patrol
@@ -155,7 +153,6 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
         </div>
       </div>
 
-      {/* 3. Altitude (Minimal Slider) */}
       <div className="space-y-1.5 pt-0.5">
         <div className="flex justify-between items-center text-xs">
           <span className="text-[15px] font-medium text-slate-200">
@@ -176,7 +173,6 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
         />
       </div>
 
-      {/* 4. Speed (Minimal Slider) */}
       <div className="space-y-1.5">
         <div className="flex justify-between items-center text-xs">
           <span className="text-[15px] font-medium text-slate-200">Speed</span>
@@ -194,7 +190,7 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
           step="1"
           value={speed}
           onChange={(e) => setSpeed(Number(e.target.value))}
-          className="w-full accent-[#2563eb] cursor-pointer h-1 bg-white/15 rounded-lg"
+          className="w-full accent-emerald-500 cursor-pointer h-1 bg-white/15 rounded-lg"
         />
       </div>
 
@@ -220,7 +216,6 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
         </div>
       )}
 
-      {/* 5. Drone & Pilot Selectors (2 Columns) */}
       <div className="grid grid-cols-2 gap-2 pt-0.5">
         <select
           value={droneId || ""}
@@ -258,7 +253,6 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
         </select>
       </div>
 
-      {/* 6. Primary CTA */}
       <button
         type="submit"
         disabled={isSaving}

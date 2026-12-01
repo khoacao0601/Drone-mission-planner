@@ -45,7 +45,7 @@ const getWaypointLabel = (
   return String(index + 1);
 };
 
-export const MapViewer: React.FC<{ showHud?: boolean }> = ({ showHud = true }) => {
+export const MapViewer: React.FC<{ showHud?: boolean }> = () => {
   const user = useAuthStore((s) => s.user);
   const {
     waypoints,

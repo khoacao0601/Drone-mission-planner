@@ -3,20 +3,37 @@
 import React from "react";
 import type { MissionStatus } from "../types/missions";
 
-const DOT_COLORS: Record<string, string> = {
-    ASSIGNED: "bg-emerald-400",
-    IN_PROGRESS: "bg-amber-400",
-    COMPLETED: "bg-[#2563eb]",
-    CANCELLED: "bg-red-400",
+const STATUS_STYLES: Record<string, { dot: string; badge: string }> = {
+    ASSIGNED: {
+        dot: "bg-emerald-400",
+        badge: "bg-emerald-500/20 border-emerald-500/30 text-emerald-300",
+    },
+    IN_PROGRESS: {
+        dot: "bg-amber-400",
+        badge: "bg-amber-500/20 border-amber-500/30 text-amber-300",
+    },
+    COMPLETED: {
+        dot: "bg-blue-400",
+        badge: "bg-[#2563eb]/20 border-[#2563eb]/40 text-blue-300",
+    },
+    CANCELLED: {
+        dot: "bg-red-400",
+        badge: "bg-red-500/20 border-red-500/30 text-red-300",
+    },
+};
+
+const DEFAULT_STYLE = {
+    dot: "bg-slate-400",
+    badge: "bg-slate-500/20 border-slate-500/30 text-slate-300",
 };
 
 export const StatusBadge: React.FC<{ status: MissionStatus }> = ({ status }) => {
-    const dotClass = DOT_COLORS[status] || "bg-slate-400";
+    const style = STATUS_STYLES[status] || DEFAULT_STYLE;
 
     return (
-        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-white/[0.06] border border-white/10 text-[12px] font-mono font-medium text-slate-200 uppercase">
-        <span className={`w-1.5 h-1.5 rounded-full ${dotClass}`} />
-        {status.replace("_", " ")}
+        <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded border text-[12px] font-mono font-medium uppercase ${style.badge}`}>
+            <span className={`w-1.5 h-1.5 rounded-full ${style.dot}`} />
+            {status.replace("_", " ")}
         </span>
     );
 };

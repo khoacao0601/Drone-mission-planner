@@ -37,7 +37,6 @@ function App() {
     void restoreSession();
   }, [login, setInitializing]);
 
-  // 1. Loading Screen during initial session check
   if (isInitializing) {
     return (
       <div className="w-screen h-screen bg-slate-950 flex flex-col justify-center items-center text-white select-none">
@@ -52,12 +51,10 @@ function App() {
     );
   }
 
-  // 2. Unauthenticated: Show dedicated Login Page
   if (!user) {
     return <LoginPage />;
   }
 
-  // 3. Authenticated: Render 3D Flight Planner or Fleet Management Page
   return (
     <div className="flex flex-col w-screen h-screen overflow-hidden bg-slate-950">
       <Header activePage={activePage} onNavigate={handleNavigate} />

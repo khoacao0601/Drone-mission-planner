@@ -142,7 +142,6 @@ export const FleetPage: React.FC = () => {
   return (
     <div className="w-full h-full overflow-y-auto bg-[#0b0d12]/80 backdrop-blur-md text-[#e5e7eb] p-5 md:p-6 lg:px-10">
       <div className="max-w-[1600px] mx-auto space-y-6">
-        {/* 1. Page Header & Refresh */}
         <div className="flex flex-wrap justify-between items-center gap-4">
           <div>
             <h2 className="text-xl md:text-2xl font-bold text-white tracking-tight">
@@ -177,7 +176,6 @@ export const FleetPage: React.FC = () => {
           </button>
         </div>
 
-        {/* 2. Unified 4-Metric KPI Strip */}
         <div className="grid grid-cols-2 md:grid-cols-4 bg-[#111622]/65 backdrop-blur-md rounded-2xl border border-white/15 divide-y md:divide-y-0 md:divide-x divide-white/15">
           <div className="px-5 py-4">
             <span className="text-[15px] font-medium text-slate-300">
@@ -413,7 +411,6 @@ export const FleetPage: React.FC = () => {
           </>
         )}
 
-        {/* 5. Company Drone Depot (Tactical Data Table) */}
         {isAdmin && (
           <section className="space-y-3">
             <h3 className="text-[18px] font-semibold text-white">
@@ -526,7 +523,6 @@ export const FleetPage: React.FC = () => {
                             key={d.id}
                             className="hover:bg-white/[0.03] transition-colors"
                           >
-                            {/* 1. Drone / Model */}
                             <td className="py-3 px-4">
                               <div className="font-semibold text-[15px] text-white">
                                 {d.name}
@@ -536,12 +532,10 @@ export const FleetPage: React.FC = () => {
                               </div>
                             </td>
 
-                            {/* 2. Serial */}
                             <td className="py-3 px-4 font-mono tabular-nums text-slate-300 whitespace-nowrap text-[18px]">
                               {d.serial_number}
                             </td>
 
-                            {/* 3. Status */}
                             <td className="py-3 px-4 whitespace-nowrap">
                               <td className="py-3 px-4 whitespace-nowrap">
                                 <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-white/[0.06] border border-white/10 text-xs font-mono font-medium text-slate-200">
@@ -553,7 +547,6 @@ export const FleetPage: React.FC = () => {
                               </td>
                             </td>
 
-                            {/* 4. Assignment */}
                             <td className="py-3.5 px-5">
                               {requiredForMissions.length > 0 ? (
                                 <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-white/10 text-white border border-white/15 whitespace-nowrap">
@@ -568,7 +561,6 @@ export const FleetPage: React.FC = () => {
                               )}
                             </td>
 
-                            {/* 5. Action */}
                             <td className="py-3.5 px-5 whitespace-nowrap">
                               {!isAdmin && d.status === "AVAILABLE" && (
                                 <button
@@ -622,7 +614,6 @@ export const FleetPage: React.FC = () => {
                               )}
                             </td>
 
-                            {/* 6. Details (History Log) */}
                             <td className="py-3.5 px-5 text-right whitespace-nowrap">
                               <button
                                 type="button"

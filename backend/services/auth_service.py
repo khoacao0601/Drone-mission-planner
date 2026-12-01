@@ -36,13 +36,12 @@ def authenticate_user(db: Session, credentials: UserLogin) -> tuple[Token, str]:
     return token_data, refresh_token
 
 def refresh_user_session(db: Session, refresh_token: str | None) -> tuple[Token, str]:
-    # 1. Check if cookie exists
     if not refresh_token:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Refresh token is missing. Please log in again."
         )
-    # 2. Decode and verify refresh token
+    # Decode and verify refresh token
     try:
         payload = decode_token(refresh_token)
         if payload.get("type") != "refresh":
@@ -61,14 +60,14 @@ def refresh_user_session(db: Session, refresh_token: str | None) -> tuple[Token,
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Refresh token is invalid or expired. Please log in again."
         )
-    # 3. Check user exists in database
+    
     user_db = get_user_by_email(db, email=email)
     if not user_db:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="User no longer exists."
         )
-    # 4. Token Rotation: create new Access Token and new Refresh Token
+    # Token Rotation: create new Access Token and new Refresh Token
     token_payload = {"sub": user_db.email, "role": user_db.role, "id": user_db.id}
     new_access_token = create_access_token(data=token_payload)
     new_refresh_token = create_refresh_token(data=token_payload)

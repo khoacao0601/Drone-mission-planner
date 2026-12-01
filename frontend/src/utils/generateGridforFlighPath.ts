@@ -2,7 +2,7 @@
 
 import type { Waypoint } from "../types/missions";
 
-// 1. Helper: Sort polygon vertices circularly around centroid
+// Helper: Sort polygon vertices circularly around centroid
 export const sortWaypointsByAngle = (points: Waypoint[]): Waypoint[] => {
   if (points.length < 3) return points;
 
@@ -43,7 +43,7 @@ const findScanlineIntersections = (
   return intersectionsU.sort((a, b) => a - b);
 };
 
-// 2. Generate Edge-Aligned Lawnmower flight path (parallel to edge START -> 2)
+// Generate Edge-Aligned Lawnmower flight path (parallel to edge START -> 2)
 export const generateSurveyGrid = (
   waypoints: Waypoint[],
   spacingMeters: number = 25,
@@ -58,20 +58,20 @@ export const generateSurveyGrid = (
   const metersPerLat = 111320;
   const metersPerLng = 111320 * Math.cos((origin.lat * Math.PI) / 180);
 
-  // 1. Convert polygon vertices to local meter coordinates (x, y) relative to START
+  // Convert polygon vertices to local meter coordinates (x, y) relative to START
   const localPoly = polygon.map((p) => ({
     x: (p.lng - origin.lng) * metersPerLng,
     y: (p.lat - origin.lat) * metersPerLat,
   }));
 
-  // 2. Find angle of the first edge (START -> point 2) so sweep lines run parallel to it
+  // Find angle of the first edge (START -> point 2) so sweep lines run parallel to it
   const edgeDx = localPoly[1].x - localPoly[0].x;
   const edgeDy = localPoly[1].y - localPoly[0].y;
   const angle = Math.atan2(edgeDy, edgeDx);
   const cosA = Math.cos(-angle);
   const sinA = Math.sin(-angle);
 
-  // 3. Rotate polygon by -angle so edge (START -> 2) becomes completely horizontal
+  // Rotate so the first edge aligns horizontally
   const rotatedPoly = localPoly.map((p) => ({
     u: p.x * cosA - p.y * sinA,
     v: p.x * sinA + p.y * cosA,
@@ -126,7 +126,7 @@ export const generateSurveyGrid = (
   return gridWaypoints;
 };
 
-// 3. Helper: Sample small white camera trigger dots along the survey lines (works for any angle)
+// Helper: Sample small white camera trigger dots along the survey lines (works for any angle)
 export const generateGridDots = (
   gridWaypoints: Waypoint[],
   dotSpacingMeters: number = 15,
@@ -154,7 +154,7 @@ export const generateGridDots = (
   return dots;
 };
 
-// 4. Helper: Generate 3D chevron direction arrows (>) along the flight path
+// Helper: Generate 3D chevron direction arrows (>) along the flight path
 export const generateDirectionArrows = (
   gridWaypoints: Waypoint[],
   arrowSizeMeters: number = 9,

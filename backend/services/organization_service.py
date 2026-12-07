@@ -11,17 +11,19 @@ from core.security import hash_pass
 
 from models.user import User
 
+ORG_NOT_FOUND_MSG = "Organization not found!"
+
 def get_my_organization(db: Session, current_user: User):
     org = crud_organization.get_org_by_id(db=db, org_id=current_user.organization_id)
     if not current_user.organization_id:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail="Organization not found!"
+            detail=ORG_NOT_FOUND_MSG
         )
     if not org:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail="Organization not found!"
+            detail=ORG_NOT_FOUND_MSG
         )
     org = crud_organization.get_org_by_id(db=db, org_id=current_user.organization_id)
     used = crud_organization.count_licensed_user(db=db, org_id=org.id)
@@ -43,7 +45,7 @@ def list_org_users(db: Session, current_user: User):
     if not org:
         raise HTTPException(
         status_code=status.HTTP_404_NOT_FOUND,
-        detail="Organization not found!"
+        detail=ORG_NOT_FOUND_MSG
     )
     return crud_organization.get_users_by_org(db=db, org_id=current_user.organization_id)
 

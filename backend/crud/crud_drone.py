@@ -5,8 +5,8 @@ from models.drone import Drone
 from datetime import datetime, timezone
 
 #Function to get Drone
-def get_all_drones(db: Session):
-    return db.query(Drone).order_by(Drone.id.asc()).all()
+def get_all_drones(db: Session, org_id: int):
+    return db.query(Drone).filter(Drone.organization_id == org_id).order_by(Drone.id.asc()).all()
 
 def get_drone_by_id(db: Session, drone_id: int):
     return db.query(Drone).filter(Drone.id == drone_id).first()

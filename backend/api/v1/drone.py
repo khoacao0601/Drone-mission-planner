@@ -19,7 +19,7 @@ def get_drones(
     db: Annotated[Session, Depends(get_db)],
     current_user: Annotated[User, Depends(get_current_user)]
 ):
-    return drone_service.get_all_drones(db=db)
+    return drone_service.get_all_drones(db=db, current_user=current_user)
 
 @router.get("/{drone_id}", response_model=DroneResponse)
 def get_drone_detail(
@@ -27,7 +27,7 @@ def get_drone_detail(
     db: Annotated[Session, Depends(get_db)],
     current_user: Annotated[User, Depends(get_current_user)]
 ):
-    return drone_service.get_drone_details(db=db, drone_id=drone_id)
+    return drone_service.get_drone_details(db=db, drone_id=drone_id, current_user=current_user)
 
 @router.post("/{drone_id}/pickup", response_model=DroneResponse)
 def pickup_drone(
@@ -51,4 +51,4 @@ def toggle_drone_maintenance(
     db: Annotated[Session, Depends(get_db)],
     current_user: Annotated[User, Depends(is_admin)]
 ):
-    return drone_service.toggle_maintenance(db=db, drone_id=drone_id)
+    return drone_service.toggle_maintenance(db=db, drone_id=drone_id, current_user=current_user)

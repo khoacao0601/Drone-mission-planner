@@ -5,21 +5,21 @@ from models.mission import Mission
 from schemas.mission import MissionCreate
 
 # Function to get Mission
-def get_mission(db: Session, user_role: str, user_id: int):
+def get_mission(db: Session, user_role: str, user_id: int, org_id: int):
     if user_role == "ADMIN":
-        return db.query(Mission).order_by(Mission.id.asc()).all()
+        return db.query(Mission).filter(Mission.organization_id == org_id).order_by(Mission.id.asc()).all()
 
-    return db.query(Mission).filter(Mission.assigned_to_id == user_id).order_by(Mission.id.asc()).all()
+    return db.query(Mission).filter(Mission.assigned_to_id == user_id, Mission.organization_id == org_id).order_by(Mission.id.asc()).all()
 
-def get_mission_by_pilot(db: Session, pilot_id: int):
-    return db.query(Mission).filter(Mission.assigned_to_id == pilot_id).order_by(Mission.id.asc()).all()
+def get_mission_by_pilot(db: Session, pilot_id: int, org_id: int):
+    return db.query(Mission).filter(Mission.assigned_to_id == pilot_id, Mission.organization_id == org_id).order_by(Mission.id.asc()).all()
 
 
 def get_mission_by_id(db: Session, mission_id: int):
     return db.query(Mission).filter(Mission.id == mission_id).first()
 
 # Create Mission
-def create_mission(db: Session, mission: MissionCreate, created_by_id: int):
+def create_mission(db: Session, mission: MissionCreate, created_by_id: int, org_id: int):
     db_mission = Mission(
         name=mission.name,
         description=mission.description,
@@ -31,6 +31,7 @@ def create_mission(db: Session, mission: MissionCreate, created_by_id: int):
         created_by_id=created_by_id,
         mission_type=mission.mission_type.value,
         drone_id=mission.drone_id,
+        organization_id=org_id
     )
     db.add(db_mission)
     db.commit()

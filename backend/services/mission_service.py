@@ -63,11 +63,6 @@ def get_mission_detail( db: Session, mission_id: int, current_user: User):
 # Delete Mission
 def delete_mission( db: Session, mission_id: int,current_user: User ):
     mission = get_mission_detail(db, mission_id=mission_id, current_user=current_user)
-    if not mission:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Mission was not found!"
-        )
     crud_mission.delete_mission(db=db, db_mission=mission)
     return { "message": "Mission deleted successfully!"}
 

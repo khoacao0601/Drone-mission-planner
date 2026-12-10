@@ -3,6 +3,7 @@
 import axios from 'axios';
 import { useAuthStore } from '../store/useAuthStore';
 import type { Mission, MissionCreate, MissionStatus, Drone } from '../types/missions';
+import type { Organization, OrgUser, CreateOrgUserPayload } from '../types/organization'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api/v1";
 
@@ -138,7 +139,7 @@ export const droneAPI = {
         const response = await api.post<Drone>(`/drones/${encodeURIComponent(safeId)}/release`);
         return response.data;
     },
-        toggleMaintenance: async (id: number): Promise<Drone> => {
+    toggleMaintenance: async (id: number): Promise<Drone> => {
         const safeId = Number(id);
         if (!Number.isInteger(safeId) || safeId <= 0) {
             throw new Error('Invalid drone ID');
@@ -147,3 +148,41 @@ export const droneAPI = {
         return response.data;
     }
 };
+
+// Organization API calls
+export const organizationAPI = {
+    getMyOrg: async (): Promise<Organization> => {
+        const response = await api.get<Organization>('/organizations/me');
+        return response.data;
+    },
+    updateMyOrg: async (name: string): Promise<Organization> => {
+        const response = await api.patch<Organization>('/organizations/me', { name });
+        return response.data;
+    },
+    getOrgUsers: async (): Promise<OrgUser[]> => {
+        const response = await api.get<OrgUser[]>('/organizations/users');
+        return response.data;
+    },
+    createOrgUser: async (data: CreateOrgUserPayload): Promise<OrgUser> => {
+        const response = await api.post<OrgUser>('/organizations/users', data);
+        return response.data;
+    },
+    assignLicense: async (userId: number): Promise<OrgUser> => {
+        const safeId = Number(userId); 
+        if (!Number.isInteger(safeId) || safeId <= 0){
+            throw new Error('Invalid user ID')
+        };
+        const response = await api.post<OrgUser>(`/organizations/users/${encodeURIComponent(safeId)}/assign-license`);
+        return response.data;
+    },
+    revokeLicense: async (userId: number): Promise<OrgUser> => {
+        const safeId = Number(userId); 
+        if (!Number.isInteger(safeId) || safeId <= 0){
+            throw new Error('Invalid user ID')
+        };
+        const response = await api.post<OrgUser>(`/organizations/users/${encodeURIComponent(safeId)}/revoke-license`);
+        return response.data;
+    }
+
+
+}

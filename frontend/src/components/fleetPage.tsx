@@ -10,6 +10,7 @@ import { formatAuditLog } from "../utils/formatters";
 export const FleetPage: React.FC = () => {
   const user = useAuthStore((s) => s.user);
   const isAdmin = user?.role === "ADMIN";
+  const isUnlicensed = user?.is_licensed === false;
 
   const [drones, setDrones] = useState<Drone[]>([]);
   const [missions, setMissions] = useState<Mission[]>([]);
@@ -286,10 +287,11 @@ export const FleetPage: React.FC = () => {
                             {isAvailableInDepot && assignedDrone && (
                               <button
                                 type="button"
+                                disabled={isUnlicensed}
                                 onClick={() =>
                                   void handlePickup(assignedDrone.id)
                                 }
-                                className="bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-medium px-3.5 py-1.5 rounded-full cursor-pointer transition active:scale-[0.99]"
+                                className="bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-medium px-3.5 py-1.5 rounded-full cursor-pointer transition active:scale-[0.99] disabled:opacity-40 disabled:cursor-not-allowed"
                               >
                                 Pick Up Assigned
                               </button>
@@ -565,8 +567,9 @@ export const FleetPage: React.FC = () => {
                               {!isAdmin && d.status === "AVAILABLE" && (
                                 <button
                                   type="button"
+                                  disabled={isUnlicensed}
                                   onClick={() => void handlePickup(d.id)}
-                                  className="bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-medium px-3.5 py-1.5 rounded-full cursor-pointer transition active:scale-[0.99]"
+                                  className="bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-medium px-3.5 py-1.5 rounded-full cursor-pointer transition active:scale-[0.99] disabled:opacity-40 disabled:cursor-not-allowed"
                                 >
                                   Pick Up
                                 </button>

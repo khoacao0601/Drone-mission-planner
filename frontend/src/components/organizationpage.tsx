@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import type { Organization, OrgUser } from "../types/organization";
 import { organizationAPI } from "../services/api";
 import { useAuthStore } from "../store/useAuthStore";
+import { ModalBox } from "./common/modalBox";
 
 export const OrganizationPage: React.FC = () => {
     const [org, setOrg] = useState<Organization | null>(null);
@@ -74,20 +75,20 @@ export const OrganizationPage: React.FC = () => {
         setErrorMsg(null);
         setSuccessMsg(null);
         try {
-            await organizationAPI.assignLicense(userId);
-            setSuccessMsg("License assigned!");
+            const updatedUser = await organizationAPI.assignLicense(userId);
+            setSuccessMsg(`License assigned to ${updatedUser.email}!`);
             await loadOrgData();
         } catch (err: any) {
             setErrorMsg(err?.response?.data?.detail || "Failed to assign license.");
         }
-        };
+    };
 
-        const handleRevokeLicense = async (userId: number) => {
+    const handleRevokeLicense = async (userId: number) => {
         setErrorMsg(null);
         setSuccessMsg(null);
         try {
-            await organizationAPI.revokeLicense(userId);
-            setSuccessMsg("License revoked!");
+            const updatedUser = await organizationAPI.revokeLicense(userId);
+            setSuccessMsg(`License revoked from ${updatedUser.email}!`);
             await loadOrgData();
         } catch (err: any) {
             setErrorMsg(err?.response?.data?.detail || "Failed to revoke license.");
@@ -97,20 +98,9 @@ export const OrganizationPage: React.FC = () => {
     const usagePercent = org && org.total_licenses > 0 ? Math.min(100, (org.used_licenses / org.total_licenses) * 100) : 0;
 
     return (
-        <div className="w-full h-full bg-slate-950 text-[#e5e7eb] overflow-y-auto p-6">
+        <div className="w-full h-full overflow-y-auto bg-[#0b0d12]/80 backdrop-blur-md text-[#e5e7eb] p-5 md:p-6 lg:px-10">
         <div className="max-w-5xl mx-auto space-y-6">
-            {errorMsg && (
-            <div className="p-3 rounded-lg bg-red-500/15 border border-red-500/30 text-red-300 text-sm">
-                {errorMsg}
-            </div>
-            )}
-            {successMsg && (
-            <div className="p-3 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm">
-                {successMsg}
-            </div>
-            )}
-
-            <div className="bg-[#0f1218] border border-white/15 rounded-xl p-6 space-y-4">
+            <div className="bg-[#111622]/65 backdrop-blur-md rounded-2xl border border-white/15 p-6 space-y-4">
             {!org ? (
                 <p className="text-sm text-gray-400">Loading organization...</p>
             ) : (
@@ -165,7 +155,7 @@ export const OrganizationPage: React.FC = () => {
             </div>
 
             {isAdmin && (
-            <div className="bg-[#0f1218] border border-white/15 rounded-xl p-6 space-y-4">
+            <div className="bg-[#111622]/65 backdrop-blur-md rounded-2xl border border-white/15 p-6 space-y-4">
                 <h3 className="text-base font-semibold text-white">Add Member</h3>
                 <form
                 onSubmit={handleCreateUser}
@@ -206,7 +196,7 @@ export const OrganizationPage: React.FC = () => {
             )}
 
             {isAdmin && (
-            <div className="bg-[#0f1218] border border-white/15 rounded-xl p-6 space-y-4">
+            <div className="bg-[#111622]/65 backdrop-blur-md rounded-2xl border border-white/15 p-6 space-y-4">
                 <h3 className="text-base font-semibold text-white">
                 Members & Licenses
                 </h3>
@@ -240,9 +230,8 @@ export const OrganizationPage: React.FC = () => {
                             {u.is_licensed ? (
                             <button
                                 type="button"
-                                disabled={u.id === user?.id}
                                 onClick={() => handleRevokeLicense(u.id)}
-                                className="px-3 py-1.5 rounded-lg bg-red-600/20 hover:bg-red-600/30 text-red-300 border border-red-500/30 text-xs font-medium transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                                className="px-3 py-1.5 rounded-lg bg-red-600/20 hover:bg-red-600/30 text-red-300 border border-red-500/30 text-xs font-medium transition cursor-pointer"
                             >
                                 Revoke License
                             </button>
@@ -264,6 +253,18 @@ export const OrganizationPage: React.FC = () => {
             </div>
             )}
         </div>
+
+            <ModalBox
+                isOpen={Boolean(errorMsg || successMsg)}
+                title={errorMsg ? "Action Failed" : "Success"}
+                message={errorMsg || successMsg}
+                variant={errorMsg ? "danger" : "info"}
+                confirmText="OK"
+                onConfirm={() => {
+                    setErrorMsg(null);
+                    setSuccessMsg(null);
+                }}
+            />
         </div>
     );
 }   

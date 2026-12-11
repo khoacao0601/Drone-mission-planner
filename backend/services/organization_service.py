@@ -108,9 +108,4 @@ def revoke_license(db: Session, admin_user: User, target_user_id: int):
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="This user does not have an active license!"
         )
-    if target_user.id == admin_user.id:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="You cannot revoke your own license!"
-        )
     return crud_organization.set_user_licensed(db=db, user=target_user, is_licensed=False)

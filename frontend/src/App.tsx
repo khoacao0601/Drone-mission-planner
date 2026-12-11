@@ -25,6 +25,13 @@ function App() {
     setActivePage(page);
   };
 
+  useEffect(() => {
+    if (!user || (user.role !== "ADMIN" && activePage === "ORG")) {
+      sessionStorage.removeItem("flyby_active_page");
+      setActivePage("PLANNER");
+    }
+  }, [user, activePage]);
+
   // Restore session from HttpOnly cookie on first load or F5
   useEffect(() => {
     const restoreSession = async () => {
@@ -61,10 +68,10 @@ function App() {
   return (
     <div className="flex flex-col w-screen h-screen overflow-hidden bg-slate-950">
       <Header activePage={activePage} onNavigate={handleNavigate} />
-      {user.is_licensed === false && (
-        <div className="bg-amber-500/15 border-b border-amber-500/30 text-amber-300 text-xs px-6 py-2 text-center z-20">
-          Your account does not have an active license. Mission assignment and
-          drone pickup are disabled. Please contact your Organization Admin.
+      {user.role === "PILOT" && user.is_licensed === false && (
+        <div className="bg-amber-500/15 border-b border-amber-500/30 text-amber-300 text-[18px] px-6 py-2 text-center z-20">
+          Your account does not have an active license. Drone pickup and mission
+          execution are disabled. Please contact your Organization Admin.
         </div>
       )}
       <main className="relative flex-1 w-full h-full overflow-hidden">

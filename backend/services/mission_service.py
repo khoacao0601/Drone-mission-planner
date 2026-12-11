@@ -22,11 +22,6 @@ def create_new_mission(db: Session, mission: MissionCreate, current_user: User):
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="Pilot does not belong to your organization!"
             )
-        if not pilot.is_licensed:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Cannot assign mission to an unlicensed pilot!"
-            )
     return crud_mission.create_mission(db=db, mission=mission, created_by_id=current_user.id, org_id=current_user.organization_id)
 
 # Get mission with RBAC filtering

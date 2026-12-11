@@ -19,6 +19,7 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate }) => {
     } catch (err) {
       console.error("Logout error:", err);
     } finally {
+      sessionStorage.removeItem("flyby_active_page");
       logout();
     }
   };
@@ -73,17 +74,19 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate }) => {
         >
           Fleet Dispatch
         </button>
-        <button
-          type="button"
-          onClick={() => onNavigate("ORG")}
-          className={`px-4 py-1.5 rounded-lg text-[15px] font-medium transition cursor-pointer ${
-            activePage === "ORG"
-              ? "bg-[#252b38] text-white"
-              : "text-[#6b7280] hover:text-white"
-          }`}
-        >
-          Organization
-        </button>
+        {user?.role === "ADMIN" && user.role === "ADMIN" && (
+          <button
+            type="button"
+            onClick={() => onNavigate("ORG")}
+            className={`px-4 py-1.5 rounded-lg text-[15px] font-medium transition cursor-pointer ${
+              activePage === "ORG"
+                ? "bg-[#252b38] text-white"
+                : "text-[#6b7280] hover:text-white"
+            }`}
+          >
+            Organization
+          </button>
+        )}
       </div>
 
       {/* Operator Info & Tactical Sign Out (Right) */}

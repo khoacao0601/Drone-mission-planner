@@ -21,8 +21,8 @@ def seed_data():
     ORG_SKYGU = "SkyGuard Corp"
 
     test_users = [
-        {"email": "admin@flyby.com", "password": admin_default, "role": "ADMIN", "org": ORG_FLYBY, "is_licensed": True},
-        {"email": "admin-sk@skyguard.com", "password": admin_default, "role": "ADMIN", "org": ORG_SKYGU, "is_licensed": True},
+        {"email": "admin@flyby.com", "password": admin_default, "role": "ADMIN", "org": ORG_FLYBY, "is_licensed": False},
+        {"email": "admin-sk@skyguard.com", "password": admin_default, "role": "ADMIN", "org": ORG_SKYGU, "is_licensed": False},
         {"email": "pilot1@flyby.com", "password": pilot_default, "role": "PILOT", "org": ORG_FLYBY, "is_licensed": True},
         {"email": "pilot2@flyby.com", "password": pilot_default, "role": "PILOT", "org": ORG_FLYBY, "is_licensed": False},
         {"email": "pilot1-sk@skyguard.com", "password": pilot_default, "role": "PILOT", "org": ORG_SKYGU, "is_licensed": False},

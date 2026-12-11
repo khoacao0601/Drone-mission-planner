@@ -1,11 +1,15 @@
 // Copyright (c) 2026 Khoa Cao. All rights reserved.
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+
 import { ModalBox } from "./common/modalBox";
 import { useMissionStore } from "../store/useMissionStore";
 import { missionAPI } from "../services/api";
-import type { MissionPlanningFormProps } from "../types/missions";
 import { RotateCcw } from "lucide-react";
+import { organizationAPI } from "../services/api";
+
+import type { MissionPlanningFormProps } from "../types/missions";
+import type { OrgUser } from "../types/organization";
 
 export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
   drones = [],
@@ -29,6 +33,14 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
   const [droneId, setDroneId] = useState<number | null>(null);
   const [showDeployConfirm, setShowDeployConfirm] = useState(false);
   const [warningMessage, setWarningMessage] = useState<string | null>(null);
+  const [pilots, setPilots] = useState<OrgUser[]>([]);
+
+  useEffect(() => {
+    organizationAPI
+      .getOrgUsers()
+      .then((data) => setPilots(data.filter((u) => u.role === "PILOT")))
+      .catch((err) => console.error("Failed to load pilots:", err));
+  }, []);
 
   const submitMission = async () => {
     setIsSaving(true);
@@ -52,10 +64,11 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
       setDroneId(null);
       setPilotId(null);
       setShowDeployConfirm(false);
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
       setWarningMessage(
-        "Failed to deploy mission. Please check your connection or permissions.",
+        error?.response?.data?.detail ||
+          "Failed to deploy mission. Please check your connection or permissions.",
       );
     } finally {
       setIsSaving(false);
@@ -82,9 +95,8 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
     ? `${selectedDrone.name} (${selectedDrone.serial_number})`
     : "Any Available Drone";
 
-  let selectedPilotLabel = "Unassigned";
-  if (pilotId === 2) selectedPilotLabel = "pilot1@flyby.com";
-  if (pilotId === 3) selectedPilotLabel = "pilot2@flyby.com";
+  const selectedPilotLabel =
+    pilots.find((p) => p.id === pilotId)?.email || "Unassigned";
 
   return (
     <form
@@ -244,12 +256,11 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
           <option className="bg-[#111622] text-white" value="">
             Unassigned
           </option>
-          <option className="bg-[#111622] text-white" value="2">
-            pilot1@flyby.com
-          </option>
-          <option className="bg-[#111622] text-white" value="3">
-            pilot2@flyby.com
-          </option>
+          {pilots.map((p) => (
+            <option key={p.id} value={p.id} className="bg-[#111622] text-white">
+              {p.email} {p.is_licensed ? "" : "(Unlicensed)"}
+            </option>
+          ))}
         </select>
       </div>
 

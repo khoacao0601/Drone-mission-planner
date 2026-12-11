@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Khoa Cao. All rights reserved.
 
 import React, { useState, useEffect } from "react";
-import type { Organization, OrgUser, CreateOrgUserPayload } from "../types/organization";
+import type { Organization, OrgUser } from "../types/organization";
 import { organizationAPI } from "../services/api";
 import { useAuthStore } from "../store/useAuthStore";
 

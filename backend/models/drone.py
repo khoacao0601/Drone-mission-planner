@@ -24,3 +24,5 @@ class Drone(Base):
     current_operator: Mapped[Optional[User]] = relationship("User", foreign_keys=[current_operator_id], lazy="joined")
     picked_up_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
     released_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
+
+    organization_id: Mapped[Optional[int]] = mapped_column(Integer, ForeignKey("organizations.id"), nullable=True)

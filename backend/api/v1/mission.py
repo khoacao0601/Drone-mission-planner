@@ -45,13 +45,14 @@ def get_mission_detail(
     return mission_service.get_mission_detail(db=db, mission_id=mission_id, current_user=current_user)
 
 # Delete mission
-@router.delete("/{mission_id}", dependencies=[Depends(is_admin)])
+@router.delete("/{mission_id}")
 
 def delete_mission(
     mission_id: int,
-    db: Annotated[Session, Depends(get_db)]
+    db: Annotated[Session, Depends(get_db)],
+    current_user: Annotated[User, Depends(is_admin)]
 ):
-    return mission_service.delete_mission(db=db, mission_id=mission_id)
+    return mission_service.delete_mission(db=db, mission_id=mission_id, current_user=current_user)
 
 # Update Mission Status
 @router.patch("/{mission_id}/status", response_model=MissionResponse)

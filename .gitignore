@@ -2,6 +2,7 @@
 
 .env
 .venv
+.vscode
 __pycache__/
 *.pyc
 
@@ -11,3 +12,4 @@ dist-ssr
 *.local
 *.log
 GEMINI.md
+docs/

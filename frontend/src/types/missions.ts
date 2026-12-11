@@ -11,7 +11,9 @@ export interface Waypoint {
 export interface User {
     id: number;
     email: string;
-    role: "ADMIN" | "PILOT"
+    role: "ADMIN" | "PILOT";
+    organization_id?: number | null;
+    is_licensed?: boolean;
 }
 
 // Body to create a new mission (ADMIN only)

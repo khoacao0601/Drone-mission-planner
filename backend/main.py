@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from api.v1.auth import router as auth_router
 from api.v1.mission import router as mission_router
 from api.v1.drone import router as drone_router
+from api.v1.organization import router as organization_router
 from core.config import settings
 from core.database import Base, engine
 
@@ -27,6 +28,7 @@ API_V1_PREFIX = "/api/v1"
 app.include_router(auth_router, prefix=API_V1_PREFIX)
 app.include_router(mission_router, prefix=API_V1_PREFIX)
 app.include_router(drone_router, prefix=API_V1_PREFIX)
+app.include_router(organization_router, prefix=API_V1_PREFIX)
 
 @app.get("/")
 def health_check():

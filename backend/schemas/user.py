@@ -1,5 +1,6 @@
 # Copyright (c) 2026 Khoa Cao. All rights reserved.
 
+from typing import Optional 
 from datetime import datetime
 from pydantic import BaseModel
 
@@ -14,6 +15,8 @@ class UserResponse(BaseModel):
     email: str
     role: str
     created_at: datetime
+    organization_id: Optional[int] = None
+    is_licensed: bool = False
 
     # let Pydantic read data from SQLAlchemy Model
     model_config = {"from_attributes": True}

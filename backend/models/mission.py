@@ -39,3 +39,5 @@ class Mission(Base):
     drone: Mapped[Optional[Drone]] = relationship("Drone", foreign_keys=[drone_id], lazy="joined")
 
     created_at: Mapped[datetime] = mapped_column(DateTime, default=func.now())
+
+    organization_id: Mapped[Optional[int]] = mapped_column(Integer, ForeignKey("organizations.id"), nullable=True)

@@ -4,7 +4,7 @@ from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 from datetime import datetime, timezone
 
-from crud import crud_mission, crud_drone
+from crud import crud_mission, crud_drone, crud_user
 from models.user import User
 from schemas.mission import MissionCreate, MissionStatus
 
@@ -15,15 +15,22 @@ PILOT_ALLOWED_TRANSITIONS = {
 
 # Create Mission
 def create_new_mission(db: Session, mission: MissionCreate, current_user: User):
-    return crud_mission.create_mission(db=db, mission=mission, created_by_id=current_user.id)
+    if mission.assigned_to_id:
+        pilot = crud_user.get_user_by_id(db, user_id=mission.assigned_to_id)
+        if not pilot or pilot.organization_id != current_user.organization_id:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Pilot does not belong to your organization!"
+            )
+    return crud_mission.create_mission(db=db, mission=mission, created_by_id=current_user.id, org_id=current_user.organization_id)
 
 # Get mission with RBAC filtering
 def get_mission_for_user( db: Session, current_user: User):
     if current_user.role == "ADMIN":
-        return crud_mission.get_mission(db, current_user.role, current_user.id)
+        return crud_mission.get_mission(db, current_user.role, current_user.id, org_id=current_user.organization_id)
 
     # for Role Pilot
-    return crud_mission.get_mission_by_pilot(db, pilot_id=current_user.id)
+    return crud_mission.get_mission_by_pilot(db, pilot_id=current_user.id, org_id=current_user.organization_id)
 
 # Get mission detail with permission check
 def get_mission_detail( db: Session, mission_id: int, current_user: User):
@@ -32,6 +39,11 @@ def get_mission_detail( db: Session, mission_id: int, current_user: User):
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Mission not found!"
+        )
+    if mission.organization_id != current_user.organization_id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="You don't have permission to view this mission"
         )
 
     # user is PILOT, verify the ownership of the mission
@@ -44,13 +56,8 @@ def get_mission_detail( db: Session, mission_id: int, current_user: User):
     return mission
 
 # Delete Mission
-def delete_mission( db: Session, mission_id: int ):
-    mission = crud_mission.get_mission_by_id(db, mission_id)
-    if not mission:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Mission was not found!"
-        )
+def delete_mission( db: Session, mission_id: int,current_user: User ):
+    mission = get_mission_detail(db, mission_id=mission_id, current_user=current_user)
     crud_mission.delete_mission(db=db, db_mission=mission)
     return { "message": "Mission deleted successfully!"}
 
@@ -97,6 +104,12 @@ def update_mission_status(db: Session, mission_id: int, new_status: MissionStatu
             )
 
     target_drone_id = drone_id if drone_id is not None else mission.drone_id
+
+    if new_status.value == "IN_PROGRESS" and not current_user.is_licensed:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Active license required to start a mission!"
+        )
 
     if new_status.value == "IN_PROGRESS" or drone_id is not None:
         validate_and_assign_drone(db, mission, target_drone_id, current_user)

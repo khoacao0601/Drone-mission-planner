@@ -5,8 +5,8 @@ import { useAuthStore } from "../store/useAuthStore";
 import { authAPI } from "../services/api";
 
 interface HeaderProps {
-  activePage: "PLANNER" | "FLEET";
-  onNavigate: (page: "PLANNER" | "FLEET") => void;
+  activePage: "PLANNER" | "FLEET" | "ORG";
+  onNavigate: (page: "PLANNER" | "FLEET" | "ORG") => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate }) => {
@@ -72,6 +72,17 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate }) => {
           }`}
         >
           Fleet Dispatch
+        </button>
+        <button
+          type="button"
+          onClick={() => onNavigate("ORG")}
+          className={`px-4 py-1.5 rounded-lg text-[15px] font-medium transition cursor-pointer ${
+            activePage === "ORG"
+              ? "bg-[#252b38] text-white"
+              : "text-[#6b7280] hover:text-white"
+          }`}
+        >
+          Organization
         </button>
       </div>
 

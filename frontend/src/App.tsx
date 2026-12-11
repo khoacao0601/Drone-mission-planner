@@ -8,16 +8,19 @@ import { Header } from "./components/header";
 import { Sidebar } from "./components/sidebar";
 import { MapViewer } from "./components/mapViewer";
 import { FleetPage } from "./components/fleetPage";
+import { OrganizationPage } from "./components/organizationpage";
 
 function App() {
   const { user, isInitializing, login, setInitializing } = useAuthStore();
-  const [activePage, setActivePage] = useState<"PLANNER" | "FLEET">(() => {
-    return sessionStorage.getItem("flyby_active_page") === "FLEET"
-      ? "FLEET"
-      : "PLANNER";
-  });
+  const [activePage, setActivePage] = useState<"PLANNER" | "FLEET" | "ORG">(
+    () => {
+      const saved = sessionStorage.getItem("flyby_active_page");
+      if (saved === "FLEET" || saved === "ORG") return saved;
+      return "PLANNER";
+    },
+  );
 
-  const handleNavigate = (page: "PLANNER" | "FLEET") => {
+  const handleNavigate = (page: "PLANNER" | "FLEET" | "ORG") => {
     sessionStorage.setItem("flyby_active_page", page);
     setActivePage(page);
   };
@@ -58,15 +61,25 @@ function App() {
   return (
     <div className="flex flex-col w-screen h-screen overflow-hidden bg-slate-950">
       <Header activePage={activePage} onNavigate={handleNavigate} />
+      {user.is_licensed === false && (
+        <div className="bg-amber-500/15 border-b border-amber-500/30 text-amber-300 text-xs px-6 py-2 text-center z-20">
+          Your account does not have an active license. Mission assignment and
+          drone pickup are disabled. Please contact your Organization Admin.
+        </div>
+      )}
       <main className="relative flex-1 w-full h-full overflow-hidden">
         {/* Keep MapViewer mounted at all times so WebGL/Mapbox never reloads! */}
         <MapViewer showHud={activePage === "PLANNER"} />
 
-        {activePage === "PLANNER" ? (
-          <Sidebar />
-        ) : (
+        {activePage === "PLANNER" && <Sidebar />}
+        {activePage === "FLEET" && (
           <div className="absolute inset-0 z-20">
             <FleetPage />
+          </div>
+        )}
+        {activePage === "ORG" && (
+          <div className="absolute inset-0 z-20">
+            <OrganizationPage />
           </div>
         )}
       </main>

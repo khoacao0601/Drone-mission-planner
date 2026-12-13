@@ -94,8 +94,9 @@ export const MapViewer: React.FC<{ showHud?: boolean }> = () => {
     ? sortWaypointsByAngle(waypoints)
     : waypoints;
   const coordinates = orderedWaypoints.map((w) => [w.lng, w.lat, w.alt]);
+  const activeGridSpacing = selectedMission?.grid_spacing ?? gridSpacing;
   const surveyGridWaypoints = isAreaMission
-    ? generateSurveyGrid(orderedWaypoints, gridSpacing)
+    ? generateSurveyGrid(orderedWaypoints, activeGridSpacing)
     : [];
   const surveyGridCoordinates = surveyGridWaypoints.map((w) => [
     w.lng,
@@ -103,7 +104,7 @@ export const MapViewer: React.FC<{ showHud?: boolean }> = () => {
     w.alt,
   ]);
   const surveyDots = isAreaMission
-    ? generateGridDots(surveyGridWaypoints, gridSpacing * 0.6)
+    ? generateGridDots(surveyGridWaypoints, activeGridSpacing * 0.6)
     : [];
   const surveyArrows = isAreaMission
     ? generateDirectionArrows(surveyGridWaypoints)

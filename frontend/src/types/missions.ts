@@ -24,6 +24,7 @@ export interface MissionCreate {
     altitude_mode: string;
     flight_altitude: number;
     waypoints: Waypoint[];
+    grid_spacing?: number;
     assigned_to_id?: number | null;
     mission_type: MissionType;
     drone_id?: number | null;
@@ -40,6 +41,7 @@ export interface Mission {
     altitude_mode: string;
     flight_altitude: number;
     waypoints: Waypoint[];
+    grid_spacing?: number;
     created_by_id: number;
     assigned_to_id?: number | null;
     assigned_to?: User | null;

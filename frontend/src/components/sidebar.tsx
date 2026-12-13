@@ -45,7 +45,7 @@ export const Sidebar: React.FC = () => {
 
   const effectivePath =
     activeType === "AREA" && activeWaypoints.length >= 3
-      ? generateSurveyGrid(activeWaypoints, gridSpacing)
+      ? generateSurveyGrid(activeWaypoints, selectedMission?.grid_spacing ?? gridSpacing)
       : activeWaypoints;
   const liveDistance = calculateDistanceMeters(effectivePath);
   const liveDuration = calculateEstimatedDuration(liveDistance, activeSpeed);

@@ -26,6 +26,7 @@ class MissionCreate(BaseModel):
     altitude_mode: str = "ASL"
     flight_altitude: float = 50.0
     waypoints: list = []
+    grid_spacing: float = 25.0
     assigned_to_id: Optional[int] = None
     mission_type: MissionType = MissionType.AREA
     drone_id: Optional[int] = None
@@ -41,6 +42,7 @@ class MissionResponse(BaseModel):
     altitude_mode: str
     flight_altitude: float
     waypoints: list
+    grid_spacing: float = 25.0
     created_by_id: int
     assigned_to_id: Optional[int] = None
     assigned_to: Optional[UserResponse] = None

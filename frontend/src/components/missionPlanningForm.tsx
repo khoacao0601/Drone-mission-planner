@@ -52,6 +52,7 @@ export const MissionPlanningForm: React.FC<MissionPlanningFormProps> = ({
         flight_altitude: altitude,
         assigned_to_id: pilotId,
         waypoints: waypoints,
+        grid_spacing: gridSpacing,
         mission_type: missionType,
         drone_id: droneId,
       });

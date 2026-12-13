@@ -27,6 +27,7 @@ def create_mission(db: Session, mission: MissionCreate, created_by_id: int, org_
         altitude_mode=mission.altitude_mode,
         flight_altitude=mission.flight_altitude,
         waypoints=mission.waypoints,
+        grid_spacing=mission.grid_spacing,
         assigned_to_id=mission.assigned_to_id,
         created_by_id=created_by_id,
         mission_type=mission.mission_type.value,

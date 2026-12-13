@@ -451,7 +451,7 @@ export const FleetPage: React.FC = () => {
                           setStatusFilter(tab.value);
                           setCurrentPage(1);
                         }}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer border ${
+                        className={`text-[15px] px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer border ${
                           isActive
                             ? "bg-[#2563eb] text-white border-[#2563eb]"
                             : "bg-white/5 text-slate-300 border-white/10 hover:bg-white/10 hover:text-white"
@@ -469,12 +469,12 @@ export const FleetPage: React.FC = () => {
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-white/10 bg-white/[0.02] text-xs font-semibold uppercase tracking-wider text-slate-400">
-                      <th className="py-3.5 px-5">Drone / Model</th>
-                      <th className="py-3.5 px-5">Serial</th>
-                      <th className="py-3.5 px-5">Status</th>
-                      <th className="py-3.5 px-5">Assignment</th>
-                      <th className="py-3.5 px-5">Action</th>
-                      <th className="py-3.5 px-5 text-right">Details</th>
+                      <th className="text-[15px] py-3.5 px-5">Drone / Model</th>
+                      <th className="text-[15px] py-3.5 px-5">Serial</th>
+                      <th className="text-[15px] py-3.5 px-5">Status</th>
+                      <th className="text-[15px] py-3.5 px-5">Assignment</th>
+                      <th className="text-[15px] py-3.5 px-5">Action</th>
+                      <th className="text-[15px] py-3.5 px-5 text-right">Details</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-white/10 text-[12px]">
@@ -540,7 +540,7 @@ export const FleetPage: React.FC = () => {
 
                             <td className="py-3 px-4 whitespace-nowrap">
                               <td className="py-3 px-4 whitespace-nowrap">
-                                <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-white/[0.06] border border-white/10 text-xs font-mono font-medium text-slate-200">
+                                <span className="text-[15px] inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-white/[0.06] border border-white/10 text-xs font-mono font-medium text-slate-200">
                                   <span
                                     className={`w-1.5 h-1.5 rounded-full ${statusDotColor}`}
                                   />
@@ -551,13 +551,13 @@ export const FleetPage: React.FC = () => {
 
                             <td className="py-3.5 px-5">
                               {requiredForMissions.length > 0 ? (
-                                <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-white/10 text-white border border-white/15 whitespace-nowrap">
+                                <span className="text-[15px] px-2.5 py-1 rounded-full text-xs font-medium bg-white/10 text-white border border-white/15 whitespace-nowrap">
                                   {requiredForMissions
                                     .map((m) => m.name)
                                     .join(", ")}
                                 </span>
                               ) : (
-                                <span className="px-2.5 py-1 rounded-full text-xs bg-white/5 text-slate-400 border border-white/10 whitespace-nowrap">
+                                <span className="text-[15px] px-2.5 py-1 rounded-full text-xs bg-white/5 text-slate-400 border border-white/10 whitespace-nowrap">
                                   Unassigned
                                 </span>
                               )}
@@ -580,7 +580,7 @@ export const FleetPage: React.FC = () => {
                                   onClick={() =>
                                     void handleToggleMaintenance(d.id)
                                   }
-                                  className="bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 text-xs font-medium px-3.5 py-1.5 rounded-full border border-amber-500/30 cursor-pointer transition active:scale-[0.99]"
+                                  className="text-[15px] bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 text-xs font-medium px-3.5 py-1.5 rounded-full border border-amber-500/30 cursor-pointer transition active:scale-[0.99]"
                                 >
                                   Set Maintenance
                                 </button>
@@ -591,13 +591,13 @@ export const FleetPage: React.FC = () => {
                                   onClick={() =>
                                     void handleToggleMaintenance(d.id)
                                   }
-                                  className="bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-medium px-3.5 py-1.5 rounded-full border border-emerald-500/30 cursor-pointer transition active:scale-[0.99]"
+                                  className="text-[15px] bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-medium px-3.5 py-1.5 rounded-full border border-emerald-500/30 cursor-pointer transition active:scale-[0.99]"
                                 >
                                   Set Available
                                 </button>
                               )}
                               {!isAdmin && d.status === "MAINTENANCE" && (
-                                <span className="px-3 py-1 rounded-full text-xs font-medium bg-white/5 text-slate-400 border border-white/10">
+                                <span className="text-[15px] px-3 py-1 rounded-full text-xs font-medium bg-white/5 text-slate-400 border border-white/10">
                                   Unavailable
                                 </span>
                               )}
@@ -605,13 +605,13 @@ export const FleetPage: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => void handleRelease(d.id)}
-                                  className="bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 text-xs font-medium px-3.5 py-1.5 rounded-full border border-amber-500/30 cursor-pointer transition active:scale-[0.99]"
+                                  className="text-[15px] bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 text-xs font-medium px-3.5 py-1.5 rounded-full border border-amber-500/30 cursor-pointer transition active:scale-[0.99]"
                                 >
                                   Release
                                 </button>
                               )}
                               {flyingMission && (
-                                <span className="px-3 py-1 rounded-full text-xs font-medium bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                                <span className="text-[15px] px-3 py-1 rounded-full text-xs font-medium bg-sky-500/15 text-sky-300 border border-sky-500/30">
                                   In Flight
                                 </span>
                               )}
@@ -621,7 +621,7 @@ export const FleetPage: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => {}}
-                                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-white/5 hover:bg-white/10 text-slate-200 border border-white/15 cursor-pointer transition active:scale-[0.99]"
+                                className="text-[15px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-white/5 hover:bg-white/10 text-slate-200 border border-white/15 cursor-pointer transition active:scale-[0.99]"
                               >
                                 <History
                                   className="w-3.5 h-3.5"

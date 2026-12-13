@@ -24,6 +24,7 @@ class Mission(Base):
     horizontal_speed: Mapped[float] = mapped_column(Float, default=10.0)
     altitude_mode: Mapped[str] = mapped_column(String, default="ASL")
     flight_altitude: Mapped[float] = mapped_column(Float, default=50.0)
+    grid_spacing: Mapped[float] = mapped_column(Float, default=25.0)
 
     # Waypoints list in JSONB
     waypoints: Mapped[list] = mapped_column(JSONB, default=list)

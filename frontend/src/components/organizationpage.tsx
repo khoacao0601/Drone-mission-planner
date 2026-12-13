@@ -204,20 +204,20 @@ export const OrganizationPage: React.FC = () => {
                 <table className="w-full text-left text-sm">
                     <thead className="border-b border-white/10 text-gray-400">
                     <tr>
-                        <th className="py-2.5 pr-4">Email</th>
-                        <th className="py-2.5 pr-4">Role</th>
-                        <th className="py-2.5 pr-4">License Status</th>
-                        <th className="py-2.5 text-right">Action</th>
+                        <th className="text-[15px] py-2.5 pr-4">Email</th>
+                        <th className="text-[15px] py-2.5 pr-4">Role</th>
+                        <th className="text-[15px] py-2.5 pr-4">License Status</th>
+                        <th className="text-[15px] py-2.5 text-right">Action</th>
                     </tr>
                     </thead>
                     <tbody className="divide-y divide-white/10">
                     {users.map((u) => (
                         <tr key={u.id}>
-                        <td className="py-3 pr-4 text-white">{u.email}</td>
-                        <td className="py-3 pr-4 text-gray-300">{u.role}</td>
-                        <td className="py-3 pr-4">
+                        <td className="text-[15px] py-3 pr-4 text-white">{u.email}</td>
+                        <td className="text-[15px] py-3 pr-4 text-gray-300">{u.role}</td>
+                        <td className="text-[15px] py-3 pr-4">
                             <span
-                            className={`px-2 py-0.5 rounded text-xs font-medium border ${
+                            className={`text-[15px] px-2 py-0.5 rounded text-xs font-medium border ${
                                 u.is_licensed
                                 ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
                                 : "bg-white/5 text-gray-400 border-white/15"
@@ -231,7 +231,7 @@ export const OrganizationPage: React.FC = () => {
                             <button
                                 type="button"
                                 onClick={() => handleRevokeLicense(u.id)}
-                                className="px-3 py-1.5 rounded-lg bg-red-600/20 hover:bg-red-600/30 text-red-300 border border-red-500/30 text-xs font-medium transition cursor-pointer"
+                                className="text-[15px] px-3 py-1.5 rounded-lg bg-red-600/20 hover:bg-red-600/30 text-red-300 border border-red-500/30 text-xs font-medium transition cursor-pointer"
                             >
                                 Revoke License
                             </button>
@@ -239,7 +239,7 @@ export const OrganizationPage: React.FC = () => {
                             <button
                                 type="button"
                                 onClick={() => handleAssignLicense(u.id)}
-                                className="px-3 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/30 text-xs font-medium transition cursor-pointer"
+                                className="text-[15px] px-3 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/30 text-xs font-medium transition cursor-pointer"
                             >
                                 Assign License
                             </button>

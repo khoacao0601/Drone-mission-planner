@@ -291,7 +291,7 @@ export const FleetPage: React.FC = () => {
                                 onClick={() =>
                                   void handlePickup(assignedDrone.id)
                                 }
-                                className="bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-medium px-3.5 py-1.5 rounded-full cursor-pointer transition active:scale-[0.99] disabled:opacity-40 disabled:cursor-not-allowed"
+                                className="text-[15px] bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-medium px-3.5 py-1.5 rounded-full cursor-pointer transition active:scale-[0.99] disabled:opacity-40 disabled:cursor-not-allowed"
                               >
                                 Pick Up Assigned
                               </button>

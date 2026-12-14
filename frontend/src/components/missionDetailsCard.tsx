@@ -30,16 +30,22 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
     ? myPickedUpDrones.some((d) => d.id === mission.drone_id)
     : false;
 
+  const mustPickAssignedDrone = Boolean(
+    mission.drone &&
+    !isAssignedDronePickedUp &&
+    mission.drone.status === "AVAILABLE",
+  );
+
   // For Admin view: Check if the assigned Pilot has checked out the mission's drone
   const isPickedUpByAssignedPilot = Boolean(
     mission.drone_id &&
-      mission.assigned_to_id &&
-      drones.some(
-        (d) =>
-          d.id === mission.drone_id &&
-          d.status === "IN_MISSION" &&
-          d.current_operator_id === mission.assigned_to_id,
-      ),
+    mission.assigned_to_id &&
+    drones.some(
+      (d) =>
+        d.id === mission.drone_id &&
+        d.status === "IN_MISSION" &&
+        d.current_operator_id === mission.assigned_to_id,
+    ),
   );
 
   const [selectedDroneId, setSelectedDroneId] = useState<string>("");
@@ -47,7 +53,7 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
   useEffect(() => {
     if (isAssignedDronePickedUp && mission.drone_id) {
       setSelectedDroneId(String(mission.drone_id));
-    } else if (myPickedUpDrones.length > 0) {
+    } else if (!mustPickAssignedDrone && myPickedUpDrones.length > 0) {
       setSelectedDroneId(String(myPickedUpDrones[0].id));
     } else {
       setSelectedDroneId("");
@@ -174,13 +180,25 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
 
       {!isAdmin && mission.status === "ASSIGNED" && (
         <div className="space-y-2">
-          {myPickedUpDrones.length === 0 ? (
+          {mustPickAssignedDrone || myPickedUpDrones.length === 0 ? (
             <div className="flex items-start gap-2 text-[11px] text-amber-200/90 bg-amber-500/10 border border-amber-500/25 px-3 py-2 rounded-xl leading-relaxed">
               <span className="shrink-0 mt-0.5">⚠️</span>
               <span>
-                No drone picked up yet. Check out a unit in{" "}
-                <strong className="text-white">Fleet Dispatch</strong> before
-                starting.
+                {mustPickAssignedDrone ? (
+                  <>
+                    Assigned drone ({mission.drone?.name} -{" "}
+                    {mission.drone?.serial_number}) is available in depot. Pick
+                    it up in{" "}
+                    <strong className="text-white">Fleet Dispatch</strong>{" "}
+                    before starting.
+                  </>
+                ) : (
+                  <>
+                    No drone picked up yet. Check out a unit in{" "}
+                    <strong className="text-white">Fleet Dispatch</strong>{" "}
+                    before starting.
+                  </>
+                )}
               </span>
             </div>
           ) : (
@@ -234,7 +252,11 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
 
       {!isAdmin && mission.status === "ASSIGNED" && (
         <button
-          disabled={!selectedDroneId}
+          disabled={
+            !selectedDroneId ||
+            mustPickAssignedDrone ||
+            user?.is_licensed === false
+          }
           className="w-full bg-[#2563eb] hover:bg-[#1d4ed8] active:scale-[0.99] text-white py-2 rounded-lg text-xs font-semibold transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           type="button"
           onClick={() =>

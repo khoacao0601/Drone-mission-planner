@@ -75,6 +75,11 @@ def validate_and_assign_drone(db: Session, mission, target_drone_id: int | None,
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Drone not found!"
         )
+    if drone.organization_id != current_user.organization_id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="You don't have permission to use a drone from another organization!"
+        )
     is_unauthorized_operator = current_user.role != "ADMIN" and drone.current_operator_id != current_user.id
     if drone.status != "IN_MISSION" or is_unauthorized_operator:
         raise HTTPException(
@@ -82,6 +87,18 @@ def validate_and_assign_drone(db: Session, mission, target_drone_id: int | None,
             detail="You must pick up this drone from Fleet Management first!"
         )
 
+    if mission.drone and mission.drone_id != target_drone_id:
+        if mission.drone.status == "AVAILABLE":
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Assigned drone '{mission.drone.name} ({mission.drone.serial_number})' is available in depot. Please pick up the assigned drone!"
+            )
+        if mission.drone.status == "IN_MISSION" and mission.drone.current_operator_id == current_user.id:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"You already picked up '{mission.drone.name}'. Please use it for this mission!"
+            )
+    
     if mission.drone and mission.drone_id != target_drone_id:
         now_iso = datetime.now(timezone.utc).isoformat()
         old_info = f"{mission.drone.name} ({mission.drone.serial_number})"

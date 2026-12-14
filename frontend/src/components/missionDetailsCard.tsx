@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Khoa Cao. All rights reserved.
 
 import React, { useState, useEffect } from "react";
-import type { MissionDetailsCardProps } from "../types/missions";
+import type { MissionDetailsCardProps, Mission, Drone } from "../types/missions";
 import { useAuthStore } from "../store/useAuthStore";
 import { StatusBadge } from "./statusBadge";
 import {
@@ -9,6 +9,16 @@ import {
   formatAltitudeMode,
   formatAuditLog,
 } from "../utils/formatters";
+
+const hasPilotPickedUpAssignedDrone = (mission: Mission, drones: Drone[]) => {
+  if (!mission.drone_id || !mission.assigned_to_id) return false;
+  return drones.some(
+    (d) =>
+      d.id === mission.drone_id &&
+      d.status === "IN_MISSION" &&
+      d.current_operator_id === mission.assigned_to_id,
+  );
+};
 
 export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
   mission,
@@ -19,6 +29,7 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
 }) => {
   const user = useAuthStore((s) => s.user);
   const takeoffPoint = mission.waypoints[0];
+  const isPickedUpByAssignedPilot = hasPilotPickedUpAssignedDrone(mission, drones);
 
   // Drones currently picked up from the depot by the logged-in Pilot
   const myPickedUpDrones = drones.filter(
@@ -26,26 +37,14 @@ export const MissionDetailsCard: React.FC<MissionDetailsCardProps> = ({
   );
 
   // Check if the mission's assigned drone is already in the Pilot's picked-up list
-  const isAssignedDronePickedUp = mission.drone_id
-    ? myPickedUpDrones.some((d) => d.id === mission.drone_id)
-    : false;
+  const isAssignedDronePickedUp = myPickedUpDrones.some(
+    (d) => d.id === mission.drone_id,
+  );
 
   const mustPickAssignedDrone = Boolean(
     mission.drone &&
     !isAssignedDronePickedUp &&
     mission.drone.status === "AVAILABLE",
-  );
-
-  // For Admin view: Check if the assigned Pilot has checked out the mission's drone
-  const isPickedUpByAssignedPilot = Boolean(
-    mission.drone_id &&
-    mission.assigned_to_id &&
-    drones.some(
-      (d) =>
-        d.id === mission.drone_id &&
-        d.status === "IN_MISSION" &&
-        d.current_operator_id === mission.assigned_to_id,
-    ),
   );
 
   const [selectedDroneId, setSelectedDroneId] = useState<string>("");

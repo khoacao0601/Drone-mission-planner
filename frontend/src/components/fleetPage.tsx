@@ -234,8 +234,7 @@ export const FleetPage: React.FC = () => {
             to{" "}
             <strong className="text-white">
               {toMaintenance ? "MAINTENANCE" : "AVAILABLE"}
-            </strong>
-            ?
+            </strong>?
           </p>
         ),
       };

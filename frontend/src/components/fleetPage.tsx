@@ -6,6 +6,19 @@ import { droneAPI, missionAPI } from "../services/api";
 import { useAuthStore } from "../store/useAuthStore";
 import type { Drone, DroneStatus, Mission } from "../types/missions";
 import { formatAuditLog } from "../utils/formatters";
+import { ModalBox } from "./common/modalBox";
+
+type PendingFleetAction =
+  | { type: "PICKUP"; drone: Drone }
+  | { type: "RELEASE"; drone: Drone }
+  | { type: "TOGGLE_MAINTENANCE"; drone: Drone }
+  | { type: "PICKUP_ALTERNATIVE"; mission: Mission; drone: Drone };
+
+interface FeedbackState {
+  title: string;
+  message: string;
+  variant: "info" | "danger";
+}
 
 export const FleetPage: React.FC = () => {
   const user = useAuthStore((s) => s.user);
@@ -19,6 +32,11 @@ export const FleetPage: React.FC = () => {
   const [statusFilter, setStatusFilter] = useState<"ALL" | DroneStatus>("ALL");
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
+  const [pendingAction, setPendingAction] = useState<PendingFleetAction | null>(
+    null,
+  );
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [feedback, setFeedback] = useState<FeedbackState | null>(null);
 
   const filteredDrones = drones.filter((d) => {
     const matchesStatus = statusFilter === "ALL" || d.status === statusFilter;
@@ -74,47 +92,65 @@ export const FleetPage: React.FC = () => {
     fetchData();
   }, []);
 
-  const handlePickup = async (droneId: number) => {
-    try {
-      await droneAPI.pickupDrone(droneId);
-      fetchData();
-    } catch (error) {
-      console.error(error);
-    }
+  const getErrorMessage = (error: unknown, fallback: string) => {
+    const err = error as { response?: { data?: { detail?: string } } };
+    return err.response?.data?.detail || fallback;
   };
 
-  const handleRelease = async (droneId: number) => {
-    try {
-      await droneAPI.releaseDrone(droneId);
-      fetchData();
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  const handleConfirmAction = async () => {
+    if (!pendingAction) return;
 
-  const handleToggleMaintenance = async (droneId: number) => {
+    setIsSubmitting(true);
     try {
-      await droneAPI.toggleMaintenance(droneId);
-      fetchData();
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  // Pick up an available drone AND record it as the Alternative Drone for a specific mission
-  const handlePickupAlternative = async (
-    mission: Mission,
-    altDroneId: number,
-  ) => {
-    try {
-      const targetDrone = drones.find((d) => d.id === altDroneId);
-      if (targetDrone?.status === "AVAILABLE") {
-        await droneAPI.pickupDrone(altDroneId);
+      if (pendingAction.type === "PICKUP") {
+        await droneAPI.pickupDrone(pendingAction.drone.id);
+        setFeedback({
+          title: "Drone Checked Out",
+          message: `${pendingAction.drone.name} (${pendingAction.drone.serial_number}) is now in your active fleet.`,
+          variant: "info",
+        });
+      } else if (pendingAction.type === "RELEASE") {
+        await droneAPI.releaseDrone(pendingAction.drone.id);
+        setFeedback({
+          title: "Drone Released",
+          message: `${pendingAction.drone.name} (${pendingAction.drone.serial_number}) has been returned to the depot.`,
+          variant: "info",
+        });
+      } else if (pendingAction.type === "TOGGLE_MAINTENANCE") {
+        await droneAPI.toggleMaintenance(pendingAction.drone.id);
+        const nextStatus =
+          pendingAction.drone.status === "AVAILABLE"
+            ? "MAINTENANCE"
+            : "AVAILABLE";
+        setFeedback({
+          title: "Status Updated",
+          message: `${pendingAction.drone.name} (${pendingAction.drone.serial_number}) is now ${nextStatus}.`,
+          variant: "info",
+        });
+      } else if (pendingAction.type === "PICKUP_ALTERNATIVE") {
+        const { mission, drone } = pendingAction;
+        if (drone.status === "AVAILABLE") {
+          await droneAPI.pickupDrone(drone.id);
+        }
+        await missionAPI.updateMissionStatus(mission.id, "ASSIGNED", drone.id);
+        setFeedback({
+          title: "Alternative Drone Assigned",
+          message: `${drone.name} (${drone.serial_number}) has been assigned to "${mission.name}".`,
+          variant: "info",
+        });
       }
-      await missionAPI.updateMissionStatus(mission.id, "ASSIGNED", altDroneId);
+
+      setPendingAction(null);
       fetchData();
     } catch (error) {
-      console.error(error);
+      setPendingAction(null);
+      setFeedback({
+        title: "Action Failed",
+        message: getErrorMessage(error, "Unable to complete fleet action."),
+        variant: "danger",
+      });
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -139,6 +175,89 @@ export const FleetPage: React.FC = () => {
       d.status === "AVAILABLE" ||
       (d.status === "IN_MISSION" && d.current_operator_id === user?.id),
   );
+
+  const getConfirmModalProps = () => {
+    if (!pendingAction) return null;
+
+    if (pendingAction.type === "PICKUP") {
+      const { drone } = pendingAction;
+      return {
+        title: "Confirm Drone Pickup",
+        variant: "info" as const,
+        confirmText: "Confirm Pick Up",
+        message: (
+          <p>
+            Check out <strong className="text-white">{drone.name}</strong>{" "}
+            <span className="font-mono text-slate-300">
+              ({drone.serial_number})
+            </span>{" "}
+            from the depot for your assigned mission?
+          </p>
+        ),
+      };
+    }
+
+    if (pendingAction.type === "RELEASE") {
+      const { drone } = pendingAction;
+      return {
+        title: "Release Drone to Depot",
+        variant: "warning" as const,
+        confirmText: "Confirm Release",
+        message: (
+          <p>
+            Return <strong className="text-white">{drone.name}</strong>{" "}
+            <span className="font-mono text-slate-300">
+              ({drone.serial_number})
+            </span>{" "}
+            back to <strong className="text-white">AVAILABLE</strong> status?
+          </p>
+        ),
+      };
+    }
+
+    if (pendingAction.type === "TOGGLE_MAINTENANCE") {
+      const { drone } = pendingAction;
+      const toMaintenance = drone.status === "AVAILABLE";
+      return {
+        title: toMaintenance
+          ? "Set Drone to Maintenance"
+          : "Restore Drone to Depot",
+        variant: toMaintenance ? ("warning" as const) : ("info" as const),
+        confirmText: toMaintenance ? "Set Maintenance" : "Set Available",
+        message: (
+          <p>
+            {toMaintenance ? "Move" : "Restore"}{" "}
+            <strong className="text-white">{drone.name}</strong>{" "}
+            <span className="font-mono text-slate-300">
+              ({drone.serial_number})
+            </span>{" "}
+            to{" "}
+            <strong className="text-white">
+              {toMaintenance ? "MAINTENANCE" : "AVAILABLE"}
+            </strong>?
+          </p>
+        ),
+      };
+    }
+
+    const { mission, drone } = pendingAction;
+    return {
+      title: "Confirm Alternative Drone",
+      variant: "warning" as const,
+      confirmText: "Confirm & Assign",
+      message: (
+        <p>
+          Assign <strong className="text-white">{drone.name}</strong>{" "}
+          <span className="font-mono text-slate-300">
+            ({drone.serial_number})
+          </span>{" "}
+          to mission <strong className="text-white">{mission.name}</strong>?
+        </p>
+      ),
+    };
+  };
+
+  const confirmModal = getConfirmModalProps();
 
   return (
     <div className="w-full h-full overflow-y-auto bg-[#0b0d12]/80 backdrop-blur-md text-[#e5e7eb] p-5 md:p-6 lg:px-10">
@@ -289,7 +408,10 @@ export const FleetPage: React.FC = () => {
                                 type="button"
                                 disabled={isUnlicensed}
                                 onClick={() =>
-                                  void handlePickup(assignedDrone.id)
+                                  setPendingAction({
+                                    type: "PICKUP",
+                                    drone: assignedDrone,
+                                  })
                                 }
                                 className="text-[15px] bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-medium px-3.5 py-1.5 rounded-full cursor-pointer transition active:scale-[0.99] disabled:opacity-40 disabled:cursor-not-allowed"
                               >
@@ -332,12 +454,18 @@ export const FleetPage: React.FC = () => {
                                 <button
                                   type="button"
                                   disabled={!selectedAlt}
-                                  onClick={() =>
-                                    void handlePickupAlternative(
-                                      m,
-                                      Number(selectedAlt),
-                                    )
-                                  }
+                                  onClick={() => {
+                                    const altDrone = alternativeCandidates.find(
+                                      (d) => d.id === Number(selectedAlt),
+                                    );
+                                    if (altDrone) {
+                                      setPendingAction({
+                                        type: "PICKUP_ALTERNATIVE",
+                                        mission: m,
+                                        drone: altDrone,
+                                      });
+                                    }
+                                  }}
                                   className="text-[15px] bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-medium px-3.5 py-1.5 rounded-full cursor-pointer transition disabled:opacity-40"
                                 >
                                   {isPilotChoice
@@ -397,7 +525,9 @@ export const FleetPage: React.FC = () => {
                           ) : (
                             <button
                               type="button"
-                              onClick={() => void handleRelease(d.id)}
+                              onClick={() =>
+                                setPendingAction({ type: "RELEASE", drone: d })
+                              }
                               className="text-[15px] bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 text-xs font-medium px-3 py-1.5 rounded-full border border-amber-500/30 cursor-pointer transition shrink-0"
                             >
                               Release
@@ -474,7 +604,9 @@ export const FleetPage: React.FC = () => {
                       <th className="text-[15px] py-3.5 px-5">Status</th>
                       <th className="text-[15px] py-3.5 px-5">Assignment</th>
                       <th className="text-[15px] py-3.5 px-5">Action</th>
-                      <th className="text-[15px] py-3.5 px-5 text-right">Details</th>
+                      <th className="text-[15px] py-3.5 px-5 text-right">
+                        Details
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-white/10 text-[12px]">
@@ -568,7 +700,12 @@ export const FleetPage: React.FC = () => {
                                 <button
                                   type="button"
                                   disabled={isUnlicensed}
-                                  onClick={() => void handlePickup(d.id)}
+                                  onClick={() =>
+                                    setPendingAction({
+                                      type: "PICKUP",
+                                      drone: d,
+                                    })
+                                  }
                                   className="bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-medium px-3.5 py-1.5 rounded-full cursor-pointer transition active:scale-[0.99] disabled:opacity-40 disabled:cursor-not-allowed"
                                 >
                                   Pick Up
@@ -578,7 +715,10 @@ export const FleetPage: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() =>
-                                    void handleToggleMaintenance(d.id)
+                                    setPendingAction({
+                                      type: "TOGGLE_MAINTENANCE",
+                                      drone: d,
+                                    })
                                   }
                                   className="text-[15px] bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 text-xs font-medium px-3.5 py-1.5 rounded-full border border-amber-500/30 cursor-pointer transition active:scale-[0.99]"
                                 >
@@ -589,7 +729,10 @@ export const FleetPage: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() =>
-                                    void handleToggleMaintenance(d.id)
+                                    setPendingAction({
+                                      type: "TOGGLE_MAINTENANCE",
+                                      drone: d,
+                                    })
                                   }
                                   className="text-[15px] bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-medium px-3.5 py-1.5 rounded-full border border-emerald-500/30 cursor-pointer transition active:scale-[0.99]"
                                 >
@@ -604,7 +747,12 @@ export const FleetPage: React.FC = () => {
                               {canRelease && !flyingMission && (
                                 <button
                                   type="button"
-                                  onClick={() => void handleRelease(d.id)}
+                                  onClick={() =>
+                                    setPendingAction({
+                                      type: "RELEASE",
+                                      drone: d,
+                                    })
+                                  }
                                   className="text-[15px] bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 text-xs font-medium px-3.5 py-1.5 rounded-full border border-amber-500/30 cursor-pointer transition active:scale-[0.99]"
                                 >
                                   Release
@@ -679,6 +827,29 @@ export const FleetPage: React.FC = () => {
           </section>
         )}
       </div>
+      {confirmModal && (
+        <ModalBox
+          isOpen={true}
+          size="md"
+          title={confirmModal.title}
+          message={confirmModal.message}
+          variant={confirmModal.variant}
+          confirmText={confirmModal.confirmText}
+          cancelText="Cancel"
+          isLoading={isSubmitting}
+          onCancel={() => setPendingAction(null)}
+          onConfirm={() => void handleConfirmAction()}
+        />
+      )}
+
+      <ModalBox
+        isOpen={feedback !== null}
+        title={feedback?.title || ""}
+        message={feedback?.message || ""}
+        variant={feedback?.variant || "info"}
+        confirmText="OK"
+        onConfirm={() => setFeedback(null)}
+      />
     </div>
   );
 };

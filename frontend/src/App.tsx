@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useAuthStore } from "./store/useAuthStore";
 import { authAPI } from "./services/api";
-import { LoginPage } from "./components/loginPage";
+import { LoginPage } from "./components/LoginPage/LoginPage";
 import { Header } from "./components/header";
 import { Sidebar } from "./components/sidebar";
 import { MapViewer } from "./components/mapViewer";

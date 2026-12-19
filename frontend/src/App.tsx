@@ -6,7 +6,7 @@ import { authAPI } from "./services/api";
 import { LoginPage } from "./components/LoginPage/LoginPage";
 import { Header } from "./components/header";
 import { Sidebar } from "./components/sidebar";
-import { MapViewer } from "./components/mapViewer";
+import { MapViewer } from "./components/MapViewer/MapViewer"
 import { FleetPage } from "./components/fleetPage";
 import { OrganizationPage } from "./components/organizationpage";
 
